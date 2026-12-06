@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only audit of metatile attribute interpretation in the Emerald build.
+"""Read-only audit of metatile attributes for one build's active maps.
 
 Layouts with layout_version "frlg" (and only those) are decoded as FRLG:
 metatile_attributes.bin is a u32 per metatile, behavior in bits 0-8.
@@ -11,6 +11,16 @@ src/fieldmap.c. usesEmeraldCounts on the primary tileset forces
 NUM_METATILES_IN_PRIMARY (512). Otherwise an FRLG layout uses
 NUM_METATILES_IN_PRIMARY_FRLG (640) and an Emerald layout uses 512.
 Attribute width does not follow usesEmeraldCounts; it follows isFrlg only.
+
+Which layouts are checked depends on --build. emerald (the default) drops
+maps in the Sinnoh groups listed in tools/mapjson/emerald_excluded_groups.json.
+firered keeps maps whose region is REGION_KANTO. A layout is active when an
+active map's "layout" field names it. Inactive layouts are reported as info.
+
+A behavior is undefined when it has no MB_* name, or when it is greater than
+or equal to NUM_METATILE_BEHAVIORS (that would index past sTileBitAttributes).
+Only undefined behaviors on metatiles that an active map.bin or border.bin
+cell references are errors.
 
 Collision and elevation live in map.bin and are not format-dependent.
 This script only reads the tree. It does not build or modify anything.
@@ -42,6 +52,9 @@ SANITY_BEHAVIORS = (
     "MB_JUMP_NORTHWEST",
     "MB_JUMP_SOUTHEAST",
     "MB_JUMP_SOUTHWEST",
+    "MB_HEADBUTT_TREE",
+    "MB_WATER_NORTH_ARROW_WARP",
+    "MB_BRIDGE_OVER_ICE",
 )
 
 HISTOGRAM_TILESETS = (
@@ -60,9 +73,36 @@ CONSTANT_NAMES = (
     "NUM_METATILES_IN_PRIMARY_FRLG",
     "NUM_METATILES_TOTAL",
     "MAPGRID_METATILE_ID_MASK",
+    "MAPGRID_COLLISION_MASK",
     "METATILE_ATTR_BEHAVIOR_MASK",
     "METATILE_ATTR_BEHAVIOR_MASK_FRLG",
 )
+
+# Pond / ocean / deep water and the other tiles the engine treats as water.
+# Water doors and arrow warps are left out; those are warps, not this check.
+WATER_BEHAVIOR_NAMES = (
+    "MB_POND_WATER",
+    "MB_INTERIOR_DEEP_WATER",
+    "MB_DEEP_WATER",
+    "MB_WATERFALL",
+    "MB_SOOTOPOLIS_DEEP_WATER",
+    "MB_OCEAN_WATER",
+    "MB_PUDDLE",
+    "MB_SHALLOW_WATER",
+    "MB_NO_SURFACING",
+    "MB_UNUSED_SOOTOPOLIS_DEEP_WATER",
+    "MB_UNUSED_SOOTOPOLIS_DEEP_WATER_2",
+    "MB_SEAWEED",
+    "MB_SEAWEED_NO_SURFACING",
+    "MB_FAST_WATER",
+    "MB_CYCLING_ROAD_WATER",
+    "MB_EASTWARD_CURRENT",
+    "MB_WESTWARD_CURRENT",
+    "MB_NORTHWARD_CURRENT",
+    "MB_SOUTHWARD_CURRENT",
+)
+
+BUILDS = ("emerald", "firered")
 
 C_KEYWORDS = {"if", "for", "while", "switch", "else"}
 
@@ -143,7 +183,7 @@ def split_top_level_commas(body: str) -> list:
 
 
 def parse_behaviors(path: Path) -> tuple:
-    """Return (value_to_name, name_to_value) for MB_* symbols."""
+    """Return (value_to_name, name_to_value, NUM_METATILE_BEHAVIORS)."""
     text = strip_comments(path.read_text(encoding="utf-8"))
     names = {
         "UCHAR_MAX": 255,
@@ -237,7 +277,10 @@ def parse_behaviors(path: Path) -> tuple:
     for required in SANITY_BEHAVIORS:
         if required not in name_to_value:
             die(f"{path}: missing {required}")
-    return value_to_name, name_to_value
+    num_behaviors = names.get("NUM_METATILE_BEHAVIORS")
+    if not isinstance(num_behaviors, int):
+        die(f"{path}: missing NUM_METATILE_BEHAVIORS")
+    return value_to_name, name_to_value, num_behaviors
 
 
 def parse_constants(paths: list) -> dict:
@@ -447,50 +490,118 @@ def effective_split(layout_fmt: str, tileset: ResolvedTileset, constants: dict) 
     return constants["NUM_METATILES_IN_PRIMARY"], "emerald"
 
 
-def behavior_counts(tileset: ResolvedTileset, fmt: str, mask: int) -> Counter:
+def load_behavior_table(tileset: ResolvedTileset, fmt: str, mask: int) -> list:
     """Decode every full metatile with the layout format's attribute width."""
     stride = ATTR_BYTES[fmt]
     data = tileset.attributes_path.read_bytes()
     count = min(tileset.metatile_count, len(data) // stride)
-    counts = Counter()
     if fmt == "frlg":
-        for (word,) in struct.iter_unpack("<I", data[: count * stride]):
-            counts[word & mask] += 1
-    else:
-        for (word,) in struct.iter_unpack("<H", data[: count * stride]):
-            counts[word & mask] += 1
-    return counts
+        return [word & mask for (word,) in struct.iter_unpack("<I", data[: count * stride])]
+    return [word & mask for (word,) in struct.iter_unpack("<H", data[: count * stride])]
 
 
-def scan_block_file(path: Path, split: int, primary_count: int, secondary_count: int, constants: dict) -> dict:
+def behavior_counts(tileset: ResolvedTileset, fmt: str, mask: int) -> Counter:
+    return Counter(load_behavior_table(tileset, fmt, mask))
+
+
+def behavior_is_defined(value: int, value_to_name: dict, num_behaviors: int) -> bool:
+    """False when the value is unnamed or would read past sTileBitAttributes."""
+    return value < num_behaviors and value in value_to_name
+
+
+def behavior_label(value: int, value_to_name: dict, num_behaviors: int) -> str:
+    if behavior_is_defined(value, value_to_name, num_behaviors):
+        return value_to_name[value]
+    return f"UNDEFINED_0x{value:03X}"
+
+
+def scan_block_file(
+    path: Path,
+    split: int,
+    primary_count: int,
+    secondary_count: int,
+    constants: dict,
+    primary_behaviors: list | None = None,
+    secondary_behaviors: list | None = None,
+    defined=None,
+    water_values: set | None = None,
+    count_collision: bool = False,
+) -> dict:
+    """Range-check cells. Optionally record undefined behaviors and collision.
+
+    defined(behavior) -> bool. water_values is the set of water behavior ids.
+    Collision bits are MAPGRID_COLLISION_MASK (bits 10-11) on each map.bin cell.
+    """
+    empty = {
+        "error": None,
+        "bad": 0,
+        "total": 0,
+        "examples": [],
+        "undefined": Counter(),
+        "referenced": {"primary": set(), "secondary": set()},
+        "impassable": 0,
+        "water_impassable": 0,
+    }
     data = path.read_bytes()
     if len(data) % 2:
-        return {
-            "error": f"odd size {len(data)}",
-            "bad": 0,
-            "total": 0,
-            "examples": [],
-        }
+        empty["error"] = f"odd size {len(data)}"
+        return empty
     id_mask = constants["MAPGRID_METATILE_ID_MASK"]
+    collision_mask = constants["MAPGRID_COLLISION_MASK"]
     num_total = constants["NUM_METATILES_TOTAL"]
     bad = 0
     examples = []
     total = 0
+    undefined = Counter()
+    referenced = {"primary": set(), "secondary": set()}
+    impassable = 0
+    water_impassable = 0
+    tables = {"primary": primary_behaviors, "secondary": secondary_behaviors}
     for (cell,) in struct.iter_unpack("<H", data):
         total += 1
         metatile_id = cell & id_mask
+        collision = cell & collision_mask
+        if count_collision and collision:
+            impassable += 1
         out = False
+        role = None
+        local = None
         if metatile_id >= num_total:
             out = True
         elif metatile_id < split:
-            out = metatile_id >= primary_count
+            local = metatile_id
+            role = "primary"
+            out = local >= primary_count
         else:
-            out = (metatile_id - split) >= secondary_count
+            local = metatile_id - split
+            role = "secondary"
+            out = local >= secondary_count
         if out:
             bad += 1
             if len(examples) < 8 and metatile_id not in examples:
                 examples.append(metatile_id)
-    return {"error": None, "bad": bad, "total": total, "examples": examples}
+            continue
+        table = tables.get(role) if role else None
+        if table is None or local is None:
+            continue
+        referenced[role].add(local)
+        if local >= len(table):
+            continue
+        behavior = table[local]
+        if defined is not None and not defined(behavior):
+            undefined[(role, local, behavior)] += 1
+        if count_collision and collision and water_values and behavior in water_values:
+            water_impassable += 1
+    return {
+        "error": None,
+        "bad": bad,
+        "total": total,
+        "examples": examples,
+        "undefined": undefined,
+        "referenced": referenced,
+        "impassable": impassable,
+        "water_impassable": water_impassable,
+    }
 
 
 def function_name_before(text: str, brace_index: int) -> str:
@@ -659,14 +770,23 @@ def print_engine_report(root: Path) -> None:
     print()
 
 
-def print_histogram(tileset: ResolvedTileset, counts: Counter, value_to_name: dict, name_to_value: dict) -> None:
+def print_histogram(
+    tileset: ResolvedTileset,
+    counts: Counter,
+    value_to_name: dict,
+    name_to_value: dict,
+    num_behaviors: int,
+) -> None:
     print(f"  {tileset.name}")
     print(f"    file: {tileset.describe_file_format()}")
     print(f"    decoded as frlg, {sum(counts.values())} metatiles, {len(counts)} distinct behaviors")
-    ranked = sorted(counts.items(), key=lambda item: (-item[1], value_to_name.get(item[0], ""), item[0]))
+    ranked = sorted(
+        counts.items(),
+        key=lambda item: (-item[1], behavior_label(item[0], value_to_name, num_behaviors), item[0]),
+    )
     print("    top 10:")
     for value, count in ranked[:10]:
-        name = value_to_name.get(value, f"UNDEFINED_0x{value:03X}")
+        name = behavior_label(value, value_to_name, num_behaviors)
         print(f"      {count:5d}  {name}  (0x{value:03X})")
     print("    sanity counts:")
     parts = []
@@ -686,22 +806,172 @@ def print_histogram(tileset: ResolvedTileset, counts: Counter, value_to_name: di
         print(line)
 
 
+class MapRecord:
+    def __init__(self, folder, map_id, name, layout_id, region, group, is_active):
+        self.folder = folder
+        self.map_id = map_id
+        self.name = name
+        self.layout_id = layout_id
+        self.region = region
+        self.group = group
+        self.is_active = is_active
+
+
+def load_group_index(path: Path) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    index = {}
+    if not isinstance(data, dict):
+        die(f"{path}: expected an object")
+    for key, value in data.items():
+        if key == "group_order" or not isinstance(value, list):
+            continue
+        for name in value:
+            index[str(name)] = key
+    if not index:
+        die(f"{path}: no map groups")
+    return index
+
+
+def load_excluded_groups(path: Path) -> set:
+    if not path.is_file():
+        die(f"missing {path}")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    groups = data.get("excluded_groups") if isinstance(data, dict) else None
+    if not isinstance(groups, list) or not groups:
+        die(f"{path}: expected excluded_groups")
+    return {str(name) for name in groups}
+
+
+def map_is_active(build: str, group, region, excluded: set) -> bool:
+    """emerald drops Sinnoh groups. firered keeps REGION_KANTO maps."""
+    if build == "emerald":
+        return group not in excluded
+    return region == "REGION_KANTO"
+
+
+def load_map_records(root: Path, build: str, excluded: set) -> list:
+    groups = load_group_index(root / "data" / "maps" / "map_groups.json")
+    maps_dir = root / "data" / "maps"
+    paths = sorted(p for p in maps_dir.glob("*/map.json") if p.is_file())
+    if not paths:
+        die(f"no map.json files under {maps_dir}")
+    records = []
+    for path in paths:
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            die(f"{path}: {exc}")
+        if not isinstance(doc, dict):
+            die(f"{path}: expected an object")
+        folder = path.parent.name
+        name = str(doc.get("name") or folder)
+        group = groups.get(folder)
+        if group is None:
+            group = groups.get(name)
+        region = doc.get("region")
+        region = str(region) if region else None
+        layout_id = doc.get("layout") or ""
+        records.append(
+            MapRecord(
+                folder=folder,
+                map_id=str(doc.get("id") or name),
+                name=name,
+                layout_id=str(layout_id) if layout_id else "",
+                region=region,
+                group=group,
+                is_active=map_is_active(build, group, region, excluded),
+            )
+        )
+    return records
+
+
+def inactive_reason(build: str, maps: list) -> str:
+    if not maps:
+        return "unused by any map"
+    names = ", ".join(record.name for record in maps)
+    if build == "emerald":
+        groups = sorted({record.group or "<no group>" for record in maps})
+        return f"Sinnoh-excluded ({', '.join(groups)}; {names})"
+    regions = sorted({record.region or "<none>" for record in maps})
+    return f"wrong region ({', '.join(regions)}; {names})"
+
+
+def reason_bucket(reason: str) -> str:
+    if reason.startswith("unused"):
+        return "unused by any map"
+    if reason.startswith("Sinnoh-excluded"):
+        return "Sinnoh-excluded"
+    if reason.startswith("wrong region"):
+        return "wrong region"
+    return reason
+
+
+def render_behavior_errors(hits: dict, num_behaviors: int) -> list:
+    """One error line per referenced metatile with an undefined behavior."""
+    lines = []
+    for tileset_name, fmt, local, behavior in sorted(hits):
+        merged = {}
+        for detail in hits[(tileset_name, fmt, local, behavior)]:
+            slot = merged.setdefault(
+                detail["layout"],
+                {"maps": detail["maps"], "role": detail["role"], "map.bin": 0, "border.bin": 0},
+            )
+            slot[detail["file"]] += detail["count"]
+            if detail["role"] not in slot["role"].split("/"):
+                slot["role"] = slot["role"] + "/" + detail["role"]
+        total = 0
+        parts = []
+        for layout_name in sorted(merged):
+            slot = merged[layout_name]
+            total += slot["map.bin"] + slot["border.bin"]
+            bits = []
+            if slot["map.bin"]:
+                bits.append(f"map.bin {slot['map.bin']}")
+            if slot["border.bin"]:
+                bits.append(f"border.bin {slot['border.bin']}")
+            parts.append(
+                f"{layout_name} ({', '.join(bits)}; {slot['role']}; maps: {slot['maps']})"
+            )
+        past = ""
+        if behavior >= num_behaviors:
+            past = f" (>= NUM_METATILE_BEHAVIORS 0x{num_behaviors:03X})"
+        lines.append(
+            f"  error: {tileset_name} ({fmt}) metatile 0x{local:03X} "
+            f"behavior 0x{behavior:03X}{past}: {total} cells; " + "; ".join(parts)
+        )
+    return lines
+
+
 def main(argv: list | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Audit FRLG and Emerald metatile attributes used by layouts.json. "
-            "Read-only. Exits non-zero when a format, range, or behavior check fails."
+            "Audit metatile attributes for the active maps of one build. "
+            "Read-only. Exits non-zero only when an active layout has a "
+            "format mismatch, an out-of-range cell, or a referenced undefined behavior."
         )
+    )
+    parser.add_argument(
+        "--build",
+        choices=BUILDS,
+        default="emerald",
+        help=(
+            "Which maps are active. emerald (default) drops groups in "
+            "tools/mapjson/emerald_excluded_groups.json. firered keeps maps "
+            "whose region is REGION_KANTO."
+        ),
     )
     parser.add_argument(
         "--layout-prefix",
         default="",
         help=(
-            "Only check layouts whose id, name, or blockdata path starts with this prefix. "
+            "Only report format, range, behavior, and collision results for layouts "
+            "whose id, name, or blockdata path starts with this prefix. "
+            "Reference tracking still covers every active layout. "
             "The two FRLG behavior histograms are still printed."
         ),
     )
     args = parser.parse_args(argv)
+    build = args.build
 
     root = repo_root()
     layouts_path = root / "data" / "layouts" / "layouts.json"
@@ -711,139 +981,296 @@ def main(argv: list | None = None) -> int:
     constants = parse_constants(
         [root / "include" / "fieldmap.h", root / "include" / "global.fieldmap.h"]
     )
-    value_to_name, name_to_value = parse_behaviors(root / "include" / "constants" / "metatile_behaviors.h")
+    value_to_name, name_to_value, num_behaviors = parse_behaviors(
+        root / "include" / "constants" / "metatile_behaviors.h"
+    )
+    for behavior_name in WATER_BEHAVIOR_NAMES:
+        if behavior_name not in name_to_value:
+            die(f"metatile_behaviors.h missing {behavior_name}")
+    water_values = {name_to_value[behavior_name] for behavior_name in WATER_BEHAVIOR_NAMES}
     headers = parse_tileset_headers(root / "src" / "data" / "tilesets" / "headers.h")
     incbins = parse_incbins(root / "src" / "data" / "tilesets" / "metatiles.h")
     tilesets = resolve_tilesets(root, headers, incbins)
+    excluded = load_excluded_groups(root / "tools" / "mapjson" / "emerald_excluded_groups.json")
+    map_records = load_map_records(root, build, excluded)
 
     document = json.loads(layouts_path.read_text(encoding="utf-8"))
     layouts = document.get("layouts", [])
     if not isinstance(layouts, list):
         die("layouts.json has no layouts array")
 
+    maps_for = defaultdict(list)
+    for record in map_records:
+        if record.layout_id:
+            maps_for[record.layout_id].append(record)
+    known_layout_ids = {
+        layout.get("id") for layout in layouts if isinstance(layout, dict) and layout.get("id")
+    }
+
+    behavior_masks = {
+        "emerald": constants["METATILE_ATTR_BEHAVIOR_MASK"],
+        "frlg": constants["METATILE_ATTR_BEHAVIOR_MASK_FRLG"],
+    }
+    table_cache = {}
+
+    def table_for(tileset: ResolvedTileset, fmt: str) -> list:
+        key = (tileset.name, fmt)
+        if key not in table_cache:
+            table_cache[key] = load_behavior_table(tileset, fmt, behavior_masks[fmt])
+        return table_cache[key]
+
+    def is_defined(value: int) -> bool:
+        return behavior_is_defined(value, value_to_name, num_behaviors)
+
+    def maybe_table(tileset, fmt):
+        if (
+            tileset is None
+            or fmt is None
+            or tileset.error
+            or tileset.attributes_path is None
+            or tileset.attr_size < ATTR_BYTES[fmt]
+        ):
+            return None
+        return table_for(tileset, fmt)
+
     print("tile_attr_audit")
     print(f"  root: {root}")
+    print(f"  build: {build}")
+    if build == "emerald":
+        print("  active rule: every map except groups in tools/mapjson/emerald_excluded_groups.json")
+    else:
+        print("  active rule: maps with region REGION_KANTO")
     print(
         "  splits: emerald={emerald} frlg={frlg} total={total} "
-        "id_mask=0x{mask:X} behavior emerald=0x{bem:X} frlg=0x{bfr:X}".format(
+        "id_mask=0x{mask:X} collision_mask=0x{collision:X} "
+        "behavior emerald=0x{bem:X} frlg=0x{bfr:X}".format(
             emerald=constants["NUM_METATILES_IN_PRIMARY"],
             frlg=constants["NUM_METATILES_IN_PRIMARY_FRLG"],
             total=constants["NUM_METATILES_TOTAL"],
             mask=constants["MAPGRID_METATILE_ID_MASK"],
+            collision=constants["MAPGRID_COLLISION_MASK"],
             bem=constants["METATILE_ATTR_BEHAVIOR_MASK"],
             bfr=constants["METATILE_ATTR_BEHAVIOR_MASK_FRLG"],
         )
     )
-    print(f"  defined behaviors: {len(name_to_value)} MB_* values in metatile_behaviors.h")
+    print(
+        f"  defined behaviors: {len(name_to_value)} MB_* names; "
+        f"NUM_METATILE_BEHAVIORS=0x{num_behaviors:03X}"
+    )
+    print(
+        "  MB_HEADBUTT_TREE=0x{head:03X} MB_WATER_NORTH_ARROW_WARP=0x{north:03X} "
+        "MB_BRIDGE_OVER_ICE=0x{ice:03X}".format(
+            head=name_to_value["MB_HEADBUTT_TREE"],
+            north=name_to_value["MB_WATER_NORTH_ARROW_WARP"],
+            ice=name_to_value["MB_BRIDGE_OVER_ICE"],
+        )
+    )
     if args.layout_prefix:
         print(f"  layout prefix: {args.layout_prefix}")
     print()
 
-    skipped_missing = 0
-    skipped_prefix = 0
-    checked = []
-    for layout in layouts:
-        if not isinstance(layout, dict):
-            continue
-        block_raw = layout.get("blockdata_filepath") or ""
-        if not block_raw or not resolve_repo_path(root, block_raw).is_file():
-            skipped_missing += 1
-            continue
-        if not layout_matches(layout, args.layout_prefix):
-            skipped_prefix += 1
-            continue
-        checked.append(layout)
-
+    active_map_count = sum(1 for record in map_records if record.is_active)
+    active_layout_count = 0
+    inactive_total = 0
+    inactive_buckets = Counter()
+    inactive_lines = []
     version_counts = Counter()
     emerald_count_layouts = 0
+    skipped_missing = 0
+    skipped_prefix = 0
+    checked = 0
     format_issues = []
     split_issues = []
     range_issues = []
     range_cells = 0
     used_names = set()
-
-    # Tileset -> set of layout formats that reference it.
     formats_used = defaultdict(set)
+    # (tileset, format, local index) referenced by any active layout cell.
+    referenced_keys = set()
+    undef_hits = defaultdict(list)
+    collision_rows = []
 
-    for layout in checked:
-        label = layout_label(layout)
-        fmt = layout_format(layout)
-        version_counts[fmt or f"unknown:{layout.get('layout_version')!r}"] += 1
-        primary = tilesets.get(layout.get("primary_tileset") or "")
-        secondary = tilesets.get(layout.get("secondary_tileset") or "")
+    def note_format(in_scope: bool, message: str) -> None:
+        if in_scope:
+            format_issues.append(message)
 
-        if fmt is None:
+    def record_scan(scan, file_kind, primary, secondary, fmt, label, names, in_scope) -> None:
+        role_tileset = {"primary": primary, "secondary": secondary}
+        for (role, local, behavior), count in scan["undefined"].items():
+            tileset = role_tileset.get(role)
+            if tileset is None:
+                continue
+            if in_scope:
+                undef_hits[(tileset.name, fmt, local, behavior)].append(
+                    {
+                        "layout": label,
+                        "role": role,
+                        "file": file_kind,
+                        "count": count,
+                        "maps": names,
+                    }
+                )
+        for role, indices in scan["referenced"].items():
+            tileset = role_tileset.get(role)
+            if tileset is None:
+                continue
+            for index in indices:
+                referenced_keys.add((tileset.name, fmt, index))
+
+    for record in map_records:
+        if record.is_active and record.layout_id not in known_layout_ids:
             format_issues.append(
-                f"  format: {label} layout_version={layout.get('layout_version')!r} "
-                "is not emerald or empty/frlg"
+                f"  error: {record.map_id} ({record.name}) layout "
+                f"{record.layout_id or '<missing>'} is not in data/layouts/layouts.json"
             )
 
+    for layout in layouts:
+        if not isinstance(layout, dict):
+            continue
+        label = layout_label(layout)
+        refs = maps_for.get(layout.get("id") or "", [])
+        active_refs = [record for record in refs if record.is_active]
+        if not active_refs:
+            inactive_total += 1
+            reason = inactive_reason(build, refs)
+            inactive_buckets[reason_bucket(reason)] += 1
+            if layout_matches(layout, args.layout_prefix):
+                inactive_lines.append((reason, f"  info: {label}: {reason}"))
+            continue
+
+        active_layout_count += 1
+        fmt = layout_format(layout)
+        version_counts[fmt or f"unknown:{layout.get('layout_version')!r}"] += 1
+        in_scope = layout_matches(layout, args.layout_prefix)
+        if not in_scope:
+            skipped_prefix += 1
+        names = ", ".join(record.name for record in active_refs)
+        map_suffix = f"; maps: {names}"
+
+        block_raw = layout.get("blockdata_filepath") or ""
+        block_path = resolve_repo_path(root, block_raw) if block_raw else None
+        if block_path is None or not block_path.is_file():
+            skipped_missing += 1
+            note_format(
+                in_scope,
+                f"  error: {label} active layout has no blockdata file "
+                f"({block_raw or 'no blockdata_filepath'}){map_suffix}",
+            )
+            continue
+        if in_scope:
+            checked += 1
+
+        if fmt is None:
+            note_format(
+                in_scope,
+                f"  error: {label} layout_version={layout.get('layout_version')!r} "
+                f"is not emerald or empty/frlg{map_suffix}",
+            )
+
+        primary = tilesets.get(layout.get("primary_tileset") or "")
+        secondary = tilesets.get(layout.get("secondary_tileset") or "")
         for role, tileset_name, tileset in (
             ("primary", layout.get("primary_tileset") or "", primary),
             ("secondary", layout.get("secondary_tileset") or "", secondary),
         ):
             if tileset is None:
-                format_issues.append(
-                    f"  format: {label} {role} tileset {tileset_name!r} "
-                    "is not defined in src/data/tilesets/headers.h"
+                note_format(
+                    in_scope,
+                    f"  error: {label} {role} tileset {tileset_name!r} "
+                    f"is not defined in src/data/tilesets/headers.h{map_suffix}",
                 )
                 continue
-            used_names.add(tileset.name)
+            if in_scope:
+                used_names.add(tileset.name)
             if tileset.error or tileset.attr_format is None:
                 detail = tileset.error or tileset.describe_file_format()
-                format_issues.append(
-                    f"  format: {label} {role} {tileset.name} {detail}; layout expects {fmt or 'unknown'}"
+                note_format(
+                    in_scope,
+                    f"  error: {label} {role} {tileset.name} {detail}; "
+                    f"layout expects {fmt or 'unknown'}{map_suffix}",
                 )
                 continue
             if fmt is not None and tileset.attr_format != fmt:
-                format_issues.append(
-                    f"  format: {label} version={fmt} {role} {tileset.name} "
-                    f"file={tileset.describe_file_format()} expected {fmt}"
+                note_format(
+                    in_scope,
+                    f"  error: {label} version={fmt} {role} {tileset.name} "
+                    f"file={tileset.describe_file_format()} expected {fmt}{map_suffix}",
                 )
-            if fmt is not None:
+            if in_scope and fmt is not None:
                 formats_used[tileset.name].add(fmt)
 
-        if primary is None or primary.error or fmt is None:
+        if primary is None or primary.error or fmt is None or primary.metatiles_path is None:
             continue
-        if primary.metatiles_path is None:
-            continue
-        split, reason = effective_split(fmt, primary, constants)
-        if primary.uses_emerald_counts:
+        split, split_reason = effective_split(fmt, primary, constants)
+        if in_scope and primary.uses_emerald_counts:
             emerald_count_layouts += 1
-        if primary.metatile_count > split:
+        if primary.metatile_count > split and in_scope:
             format_note = ""
-            if reason == "usesEmeraldCounts" and fmt == "frlg":
+            if split_reason == "usesEmeraldCounts" and fmt == "frlg":
                 format_note = (
                     f"; layout_version frlg would be {constants['NUM_METATILES_IN_PRIMARY_FRLG']} "
                     "without usesEmeraldCounts"
                 )
             split_issues.append(
-                f"  split: {label} primary {primary.name} has {primary.metatile_count} metatiles, "
-                f"exceeds split {split} ({reason}){format_note}"
+                f"  info: {label} primary {primary.name} has {primary.metatile_count} metatiles, "
+                f"exceeds split {split} ({split_reason}){format_note}{map_suffix}"
             )
-
         if secondary is None or secondary.error or secondary.metatiles_path is None:
             continue
+
+        primary_behaviors = maybe_table(primary, fmt)
+        secondary_behaviors = maybe_table(secondary, fmt)
+        count_collision = fmt == "frlg" and in_scope
+        map_scan = scan_block_file(
+            block_path,
+            split,
+            primary.metatile_count,
+            secondary.metatile_count,
+            constants,
+            primary_behaviors,
+            secondary_behaviors,
+            is_defined,
+            water_values if count_collision else None,
+            count_collision,
+        )
+        record_scan(map_scan, "map.bin", primary, secondary, fmt, label, names, in_scope)
+        if count_collision and not map_scan["error"]:
+            collision_rows.append(
+                (label, map_scan["impassable"], map_scan["total"], map_scan["water_impassable"])
+            )
+
         border_raw = layout.get("border_filepath") or ""
         border_path = resolve_repo_path(root, border_raw) if border_raw else None
-        block_path = resolve_repo_path(root, layout["blockdata_filepath"])
-        map_scan = scan_block_file(
-            block_path, split, primary.metatile_count, secondary.metatile_count, constants
-        )
         if border_path is None or not border_path.is_file():
-            range_issues.append(f"  range: {label} border.bin missing ({border_raw or 'no border_filepath'})")
-            range_cells += map_scan["bad"]
-            if map_scan["error"] or map_scan["bad"]:
+            if in_scope:
                 range_issues.append(
-                    f"  range: {label} map.bin {map_scan['bad']}/{map_scan['total']}"
-                    f"{format_examples(map_scan['examples'])} "
-                    f"split={split} ({reason}) primary={primary.metatile_count} "
-                    f"secondary={secondary.metatile_count}"
+                    f"  error: {label} border.bin missing "
+                    f"({border_raw or 'no border_filepath'}){map_suffix}"
                 )
+                range_cells += map_scan["bad"]
+                if map_scan["error"] or map_scan["bad"]:
+                    range_issues.append(
+                        f"  error: {label} map.bin {map_scan['bad']}/{map_scan['total']}"
+                        f"{format_examples(map_scan['examples'])} "
+                        f"split={split} ({split_reason}) primary={primary.metatile_count} "
+                        f"secondary={secondary.metatile_count}{map_suffix}"
+                    )
             continue
         border_scan = scan_block_file(
-            border_path, split, primary.metatile_count, secondary.metatile_count, constants
+            border_path,
+            split,
+            primary.metatile_count,
+            secondary.metatile_count,
+            constants,
+            primary_behaviors,
+            secondary_behaviors,
+            is_defined,
+            None,
+            False,
         )
+        record_scan(border_scan, "border.bin", primary, secondary, fmt, label, names, in_scope)
+        if not in_scope:
+            continue
         problems = []
         bad_here = 0
         for kind, scan in (("map.bin", map_scan), ("border.bin", border_scan)):
@@ -857,57 +1284,55 @@ def main(argv: list | None = None) -> int:
         if problems:
             range_cells += bad_here
             range_issues.append(
-                f"  range: {label} " + "; ".join(problems) +
-                f" split={split} ({reason}) primary={primary.metatile_count} "
-                f"secondary={secondary.metatile_count}"
+                f"  error: {label} " + "; ".join(problems) +
+                f" split={split} ({split_reason}) primary={primary.metatile_count} "
+                f"secondary={secondary.metatile_count}{map_suffix}"
             )
 
-    behavior_issues = []
-    undefined_metatiles = 0
-    behavior_masks = {
-        "emerald": constants["METATILE_ATTR_BEHAVIOR_MASK"],
-        "frlg": constants["METATILE_ATTR_BEHAVIOR_MASK_FRLG"],
-    }
-    decoded_cache = {}
+    behavior_errors = render_behavior_errors(undef_hits, num_behaviors)
+    behavior_error_cells = 0
+    for details in undef_hits.values():
+        behavior_error_cells += sum(detail["count"] for detail in details)
 
-    def counts_for(tileset: ResolvedTileset, fmt: str) -> Counter:
-        key = (tileset.name, fmt)
-        if key not in decoded_cache:
-            decoded_cache[key] = behavior_counts(tileset, fmt, behavior_masks[fmt])
-        return decoded_cache[key]
-
-    undefined_tilesets = []
+    behavior_info = []
+    unref_metatiles = 0
     for name in sorted(formats_used):
         tileset = tilesets[name]
         if tileset.error or tileset.attributes_path is None:
             continue
         for fmt in sorted(formats_used[name]):
-            # A format mismatch already records that the engine would stride
-            # this file wrong. Still decode with the layout format, which is
-            # what ExtractMetatileAttribute does, and report values it would
-            # not find in metatile_behaviors.h.
             if tileset.metatile_count == 0:
                 continue
             stride = ATTR_BYTES[fmt]
             if tileset.attr_size < stride:
-                behavior_issues.append(
-                    f"  undefined: {name} ({fmt} decode) attribute file has "
+                format_issues.append(
+                    f"  error: {name} ({fmt} decode) attribute file has "
                     f"{tileset.attr_size} bytes, shorter than one {fmt} attribute"
                 )
-                undefined_tilesets.append(name)
                 continue
-            counts = counts_for(tileset, fmt)
-            bad = [(value, count) for value, count in counts.items() if value not in value_to_name]
+            table = table_for(tileset, fmt)
+            bad = Counter()
+            for index, behavior in enumerate(table):
+                if is_defined(behavior):
+                    continue
+                if (name, fmt, index) in referenced_keys:
+                    continue
+                bad[behavior] += 1
             if not bad:
                 continue
-            bad.sort(key=lambda item: (-item[1], item[0]))
-            total_bad = sum(count for _, count in bad)
-            undefined_metatiles += total_bad
-            undefined_tilesets.append(name)
-            rendered = ", ".join(f"0x{value:03X} x{count}" for value, count in bad)
-            behavior_issues.append(
-                f"  undefined: {name} ({fmt} decode, {sum(counts.values())} metatiles) {rendered}"
+            total_bad = sum(bad.values())
+            unref_metatiles += total_bad
+            rendered = ", ".join(
+                f"0x{value:03X} x{count}" for value, count in sorted(bad.items())
             )
+            noun = "metatile" if total_bad == 1 else "metatiles"
+            behavior_info.append(
+                f"  info: {name} ({fmt}): {total_bad} unreferenced {noun} "
+                f"with undefined behavior ({rendered})"
+            )
+
+    def counts_for(tileset: ResolvedTileset, fmt: str) -> Counter:
+        return Counter(table_for(tileset, fmt))
 
     print("[format]")
     if format_issues:
@@ -928,8 +1353,46 @@ def main(argv: list | None = None) -> int:
         print("  none")
     print()
     print("[behavior]")
-    if behavior_issues:
-        print("\n".join(behavior_issues))
+    if behavior_errors or behavior_info:
+        if behavior_errors:
+            print("\n".join(behavior_errors))
+        if behavior_info:
+            print("\n".join(behavior_info))
+    else:
+        print("  none")
+    print()
+
+    collision_rows.sort()
+    collision_impassable = sum(row[1] for row in collision_rows)
+    collision_water = sum(row[3] for row in collision_rows)
+    print("[collision]")
+    print("  info: map.bin collision bits 10-11 on active FRLG layouts (not a pass/fail)")
+    if collision_rows:
+        print(
+            f"  info: {len(collision_rows)} layouts, impassable cells {collision_impassable}, "
+            f"water+impassable cells {collision_water}"
+        )
+        for label, impassable, total, water_impassable in collision_rows:
+            print(
+                f"  info: {label}: impassable {impassable}/{total}; "
+                f"water+impassable {water_impassable}"
+            )
+    else:
+        print("  none")
+    print()
+
+    print("[inactive]")
+    if inactive_buckets:
+        for bucket in ("unused by any map", "Sinnoh-excluded", "wrong region"):
+            if inactive_buckets[bucket]:
+                print(f"  {bucket}: {inactive_buckets[bucket]}")
+        for bucket, count in sorted(inactive_buckets.items()):
+            if bucket not in {"unused by any map", "Sinnoh-excluded", "wrong region"}:
+                print(f"  {bucket}: {count}")
+    order = {"unused by any map": 0, "Sinnoh-excluded": 1, "wrong region": 2}
+    inactive_lines.sort(key=lambda item: (order.get(reason_bucket(item[0]), 9), item[1]))
+    if inactive_lines:
+        print("\n".join(line for _, line in inactive_lines))
     else:
         print("  none")
     print()
@@ -943,7 +1406,7 @@ def main(argv: list | None = None) -> int:
             print(f"  {name}: {detail}")
             continue
         counts = counts_for(tileset, "frlg")
-        print_histogram(tileset, counts, value_to_name, name_to_value)
+        print_histogram(tileset, counts, value_to_name, name_to_value, num_behaviors)
     print()
 
     print_engine_report(root)
@@ -953,37 +1416,56 @@ def main(argv: list | None = None) -> int:
         tileset = tilesets[name]
         format_by_tileset[tileset.attr_format or "unknown"] += 1
 
-    # A tileset listed twice because two layouts use it is one issue.
-    unique_undefined = sorted(set(undefined_tilesets))
-    total_issues = (
-        len(format_issues) + len(split_issues) + len(range_issues) + len(unique_undefined)
-    )
+    error_count = len(format_issues) + len(range_issues) + len(behavior_errors)
+    info_count = len(inactive_lines) + len(behavior_info) + len(split_issues)
 
     print("[summary]")
-    print(f"  layouts checked: {len(checked)}")
+    print(f"  build: {build}")
+    print(f"  active maps: {active_map_count}")
+    print(f"  active layouts: {active_layout_count}")
     for key in sorted(version_counts, key=lambda item: str(item)):
         print(f"    {key}: {version_counts[key]}")
+    print(f"  inactive layouts: {inactive_total}")
+    for bucket in ("unused by any map", "Sinnoh-excluded", "wrong region"):
+        if inactive_buckets[bucket]:
+            print(f"    {bucket}: {inactive_buckets[bucket]}")
+    print(f"  layouts checked: {checked}")
     print(f"  layouts skipped (no blockdata file): {skipped_missing}")
     if args.layout_prefix:
-        print(f"  layouts skipped by --layout-prefix: {skipped_prefix}")
-    print(f"  tilesets used: {len(used_names)}")
+        print(f"  active layouts outside --layout-prefix: {skipped_prefix}")
+    print(f"  tilesets used by checked layouts: {len(used_names)}")
     for key in ("emerald", "frlg", "unknown"):
         if format_by_tileset[key] or key != "unknown":
             print(f"    {key}: {format_by_tileset[key]}")
     print(
-        "  layouts whose primary sets usesEmeraldCounts "
+        "  checked layouts whose primary sets usesEmeraldCounts "
         f"(split forced to {constants['NUM_METATILES_IN_PRIMARY']}): {emerald_count_layouts}"
     )
-    print(f"  format mismatches: {len(format_issues)}")
-    print(f"  primary exceeds split: {len(split_issues)}")
-    print(f"  layouts with out-of-range cells: {len(range_issues)} ({range_cells} cells)")
+    print(f"  errors: {error_count}")
+    print(f"    format mismatches: {len(format_issues)}")
+    print(f"    range errors: {len(range_issues)} ({range_cells} cells)")
     print(
-        f"  tilesets with undefined behavior: {len(unique_undefined)} "
-        f"({undefined_metatiles} metatiles)"
+        f"    referenced undefined behaviors: {len(behavior_errors)} "
+        f"({behavior_error_cells} cells)"
     )
-    print(f"  total issues: {total_issues}")
-    return 1 if total_issues else 0
-
+    print(f"  info: {info_count}")
+    print(f"    inactive layouts listed: {len(inactive_lines)}")
+    print(
+        f"    tilesets with unreferenced undefined behavior: {len(behavior_info)} "
+        f"({unref_metatiles} metatiles)"
+    )
+    print(f"    primary exceeds split: {len(split_issues)}")
+    print(
+        "  collision (info, active FRLG map.bin, not in the info count): "
+        f"layouts={len(collision_rows)} impassable_cells={collision_impassable} "
+        f"water_impassable_cells={collision_water}"
+    )
+    if error_count:
+        noun = "error" if error_count == 1 else "errors"
+        print(f"  result: failed ({error_count} {noun})")
+    else:
+        print("  result: ok")
+    return 1 if error_count else 0
 
 if __name__ == "__main__":
     sys.exit(main())
