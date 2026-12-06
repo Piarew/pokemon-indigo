@@ -10,6 +10,7 @@
 #include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "battle_tower.h"
+#include "ball_trust.h"
 #include "battle_z_move.h"
 #include "caps.h"
 #include "challenge.h"
@@ -5194,6 +5195,12 @@ s32 CalculateFriendshipBonuses(struct Pokemon *mon, s32 modifier, enum HoldEffec
 {
     s32 bonus = 0;
 
+#if !IS_FRLG
+    // Factory balls give no friendship growth, including Luxury Ball and map bonuses.
+    if (modifier > 0 && MonIsFactoryBound(mon))
+        return 0;
+#endif
+
     if ((modifier > 0) && (itemHoldEffect == HOLD_EFFECT_FRIENDSHIP_UP))
         bonus += 150 * modifier / 100;
     else
@@ -6763,6 +6770,12 @@ u32 GetMonFriendshipScore(struct Pokemon *pokemon)
 u32 GetMonAffectionHearts(struct Pokemon *pokemon)
 {
     u32 friendship = GetMonData(pokemon, MON_DATA_FRIENDSHIP);
+
+#if !IS_FRLG
+    // Factory balls give no trust, so they never fight harder.
+    if (MonIsFactoryBound(pokemon))
+        return AFFECTION_NO_HEARTS;
+#endif
 
     if (friendship == MAX_FRIENDSHIP)
         return AFFECTION_FIVE_HEARTS;

@@ -4,6 +4,7 @@
 #include "caps.h"
 #include "indigo.h"
 #include "pokemon.h"
+#include "seals.h"
 
 
 u32 GetCurrentLevelCap(void)
@@ -42,12 +43,7 @@ u32 GetCurrentLevelCap(void)
 #if IS_FRLG
         gyms = CountIndigoGyms();
 #else
-        gyms = 0;
-        for (i = 0; i < NUM_BADGES; i++)
-        {
-            if (FlagGet(FLAG_BADGE01_GET + i))
-                gyms++;
-        }
+        gyms = GetSealCount();
 #endif
         cap = LEVEL_CAP_BASE + LEVEL_CAP_PER_GYM * gyms;
         if (cap > LEVEL_CAP_MAX)

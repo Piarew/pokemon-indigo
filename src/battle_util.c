@@ -34,8 +34,10 @@
 #include "battle_message.h"
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
+#include "ball_trust.h"
 #include "caps.h"
 #include "event_data.h"
+#include "seals.h"
 #include "link.h"
 #include "malloc.h"
 #include "berry.h"
@@ -5640,6 +5642,39 @@ enum Obedience GetAttackerObedienceForAction(void)
         return OBEYS;
     if (B_OBEDIENCE_MECHANICS < GEN_8 && !IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
         return OBEYS;
+
+#if !IS_FRLG
+    // Factory balls compel the catcher's Pokémon. Apricorn balls obey from trust
+    // and may loaf. Partners, link, and AI battlers already returned above.
+    if (GetBattlerTrainer(gBattlerAttacker) == B_TRAINER_PLAYER)
+    {
+        struct Pokemon *mon = &gPlayerParty[gBattlerPartyIndexes[gBattlerAttacker]];
+
+        // Own catch: ball class, not the level formula.
+        if (!IsOtherTrainer(gBattleMons[gBattlerAttacker].otId, gBattleMons[gBattlerAttacker].otName))
+        {
+            u32 trust;
+
+            if (MonIsFactoryBound(mon))
+                return OBEYS;
+
+            trust = GetMonData(mon, MON_DATA_FRIENDSHIP);
+            if (trust >= 190)
+                return OBEYS;
+            if ((Random() & 255) < 160 + trust / 2)
+                return OBEYS;
+
+            // Hesitation only loafs. Still refund a charged Z-Move, as the level path does.
+            if (GetActiveGimmick(gBattlerAttacker) == GIMMICK_Z_MOVE)
+            {
+                gBattleStruct->gimmick.activated[gBattlerAttacker][GIMMICK_Z_MOVE] = FALSE;
+                gBattleStruct->gimmick.activeGimmick[GetBattlerSide(gBattlerAttacker)][gBattlerPartyIndexes[gBattlerAttacker]] = GIMMICK_NONE;
+            }
+            return DISOBEYS_LOAFS;
+        }
+    }
+#endif
+
     if (IS_FRLG)
     {
         obedienceLevel = GetCurrentLevelCap();
@@ -5648,25 +5683,13 @@ enum Obedience GetAttackerObedienceForAction(void)
     }
     else
     {
-        if (FlagGet(FLAG_BADGE08_GET)) // Rain Badge, ignore obedience altogether
+        // Seals license command of traded Pokémon.
+        if (GetSealCount() >= NUM_SEALS)
             return OBEYS;
 
-        obedienceLevel = 10;
-
-        if (FlagGet(FLAG_BADGE01_GET)) // Stone Badge
-            obedienceLevel = 20;
-        if (FlagGet(FLAG_BADGE02_GET)) // Knuckle Badge
-            obedienceLevel = 30;
-        if (FlagGet(FLAG_BADGE03_GET)) // Dynamo Badge
-            obedienceLevel = 40;
-        if (FlagGet(FLAG_BADGE04_GET)) // Heat Badge
-            obedienceLevel = 50;
-        if (FlagGet(FLAG_BADGE05_GET)) // Balance Badge
-            obedienceLevel = 60;
-        if (FlagGet(FLAG_BADGE06_GET)) // Feather Badge
-            obedienceLevel = 70;
-        if (FlagGet(FLAG_BADGE07_GET)) // Mind Badge
-            obedienceLevel = 80;
+        obedienceLevel = GetCurrentLevelCap();
+        if (obedienceLevel >= MAX_LEVEL)
+            return OBEYS;
     }
 
     if (B_OBEDIENCE_MECHANICS >= GEN_8
