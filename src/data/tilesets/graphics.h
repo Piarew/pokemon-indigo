@@ -42,8 +42,6 @@ const u16 gTilesetPalettes_SecretBaseRedCave[][16] =
 };
 
 
-#if !IS_FRLG
-
 const u32 gTilesetTiles_Petalburg[] = INCGFX_U32("data/tilesets/secondary/petalburg/tiles.png", ".4bpp.fastSmol", "-num_tiles 159 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Petalburg[][16] =
@@ -1625,8 +1623,7 @@ const u16 gTilesetPalettes_UnionRoom[][16] =
 
 const u32 gTilesetTiles_UnionRoom[] = INCGFX_U32("data/tilesets/secondary/union_room/tiles.png", ".4bpp.fastSmol");
 
-#else
-
+// FRLG tilesets (Indigo: compiled in all builds)
 const u32 gTilesetTiles_Building_Frlg[] = INCGFX_U32("data/tilesets/primary/building_frlg/tiles.png", ".4bpp.smol");
 
 const u16 gTilesetPalettes_Building_Frlg[][16] =
@@ -5863,5 +5860,3 @@ const u16 gTilesetPalettes_SaffronCity_FightingDojoVIP_Hns[][16] =
 };
 
 const u32 gTilesetTiles_SaffronCity_FightingDojoVIP_Hns[] = INCGFX_U32("data/tilesets/secondary/saffron_city_dojo_vip_hns/tiles.png", ".4bpp.fastSmol");
-
-#endif // IS_FRLG
