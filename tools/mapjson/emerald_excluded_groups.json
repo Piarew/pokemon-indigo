@@ -1,0 +1,26 @@
+{
+  "excluded_groups": [
+    "gMapGroup_SinnohTownsRoutes",
+    "gMapGroup_IndoorTwinleaf",
+    "gMapGroup_SpecialAreasSinnoh",
+    "gMapGroup_DungeonsSinnoh",
+    "gMapGroup_IndoorSinnoh",
+    "gMapGroup_IndoorSandgem",
+    "gMapGroup_IndoorJubilife",
+    "gMapGroup_IndoorOreburgh",
+    "gMapGroup_IndoorFloaroma",
+    "gMapGroup_IndoorEterna",
+    "gMapGroup_IndoorHearthome",
+    "gMapGroup_IndoorSolaceon",
+    "gMapGroup_IndoorVeilstone",
+    "gMapGroup_IndoorPastoria",
+    "gMapGroup_IndoorCelestic",
+    "gMapGroup_IndoorCanalave",
+    "gMapGroup_IndoorSnowpoint",
+    "gMapGroup_IndoorSunyshore",
+    "gMapGroup_IndoorPokemonLeague",
+    "gMapGroup_IndoorFightArea",
+    "gMapGroup_IndoorSurvivalArea",
+    "gMapGroup_IndoorResortArea"
+  ]
+}

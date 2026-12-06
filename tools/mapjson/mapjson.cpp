@@ -860,6 +860,28 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
     if (groups_data == Json())
         FATAL_ERROR("%s\n", err.c_str());
 
+    // Indigo: Sinnoh shares REGION_KANTO with Kanto/Johto, so drop it from the
+    // Emerald build by map group. FireRed still includes these groups.
+    if (version == "emerald") {
+        string excl_err;
+        Json excl_data = Json::parse(read_text_file("tools/mapjson/emerald_excluded_groups.json"), excl_err);
+        if (excl_data == Json())
+            FATAL_ERROR("Failed to read tools/mapjson/emerald_excluded_groups.json: %s\n", excl_err.c_str());
+        if (!excl_data["excluded_groups"].is_array())
+            FATAL_ERROR("tools/mapjson/emerald_excluded_groups.json: expected an \"excluded_groups\" array.\n");
+
+        for (auto &group_json : excl_data["excluded_groups"].array_items()) {
+            string group = json_to_string(group_json);
+            if (!groups_data[group].is_array())
+                FATAL_ERROR("emerald_excluded_groups.json lists unknown map group '%s'.\n", group.c_str());
+            for (auto &map_name_json : groups_data[group].array_items()) {
+                string excluded_map = json_to_string(map_name_json);
+                if (find(invalid_maps.begin(), invalid_maps.end(), excluded_map) == invalid_maps.end())
+                    invalid_maps.push_back(excluded_map);
+            }
+        }
+    }
+
     string groups_text = generate_groups_text(groups_data, invalid_maps);
     string connections_text = generate_connections_text(groups_data, invalid_maps, output_asm);
     string headers_text = generate_headers_text(groups_data, invalid_maps, output_asm);

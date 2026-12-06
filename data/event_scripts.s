@@ -601,8 +601,6 @@ gStdScripts_End::
 	.include "data/maps/Route119_House/scripts.inc"
 	.include "data/maps/Route124_DivingTreasureHuntersHouse/scripts.inc"
 
-.if IS_FRLG
-
 @ FRLG scripts
 	.include "data/maps/BattleColosseum_2P_Frlg/scripts.inc"
 	.include "data/maps/TradeCenter_Frlg/scripts.inc"
@@ -1073,6 +1071,10 @@ gStdScripts_End::
 	.include "data/maps/SafariZone3_hns/scripts.inc"
 	.include "data/maps/SafariZoneIndoor_hns/scripts.inc"
 	.include "data/maps/Johto_hns_stubs.inc"
+
+.if IS_FRLG
+
+@ Sinnoh scripts
 	.include "data/maps/SandgemTown/scripts.inc"
 	.include "data/maps/JubilifeCity/scripts.inc"
 	.include "data/maps/OreburghCity/scripts.inc"
@@ -1478,6 +1480,9 @@ gStdScripts_End::
 	.include "data/maps/TwinleafTown_Haouse1/scripts.inc"
 	.include "data/maps/TwinleafTown_House2/scripts.inc"
 	.include "data/maps/Sinnoh_stubs.inc"
+
+.endif
+
 	.include "data/maps/CherrygroveCity_hns/scripts.inc"
 	.include "data/maps/VioletCity_hns/scripts.inc"
 	.include "data/maps/AzaleaTown_hns/scripts.inc"
@@ -1700,8 +1705,6 @@ gStdScripts_End::
 	.include "data/text/ingame_trade_frlg.inc"
 	.include "data/scripts/flavor_text.inc"
 	.include "data/scripts/pkmn_center_nurse_frlg.inc"
-
-.endif
 
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
