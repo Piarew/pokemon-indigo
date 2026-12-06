@@ -287,57 +287,46 @@ Route103_EventScript_Isabelle::
 	end
 
 Route103_Text_MayRoute103Pokemon:
-	.string "May: Let's see… The Pokémon found\n"
-	.string "on Route 103 include…$"
+	.string "INDIGO: Easy, WURMPLE. Hold still...$"
 
 Route103_Text_MayLetsBattle:
-	.string "Oh, hi, {PLAYER}{KUN}!\p"
-	.string "…Oh, I see, the sergeant gave\n"
-	.string "you a Devon Pokémon.\p"
-	.string "Since we're here, let's have a quick\n"
-	.string "battle!\p"
-	.string "I'll give you a taste of what being\n"
-	.string "a Trainer is like.$"
+	.string "INDIGO: Relief corps. I patch them.\n"
+	.string "Your starter's hurt. Got a name?\p"
+	.string "No? Funny, for someone who does\n"
+	.string "everything you say.\p"
+	.string "Drill battle, Corporal. Let me\n"
+	.string "see how you treat that starter.$"
 
 Route103_Text_MayDefeated:
-	.string "Wow! That's great!\n"
-	.string "{PLAYER}{KUN}, you're pretty good!$"
+	.string "INDIGO: Hm. You fight hard. Now hold\n"
+	.string "still while I patch you both.$"
 
 Route103_Text_MayTimeToHeadBack:
-	.string "May: I think I know why my dad has\n"
-	.string "an eye out for you now.\p"
-	.string "I mean, you just got that Pokémon,\n"
-	.string "but it already likes you.\p"
-	.string "You might be able to befriend any\n"
-	.string "kind of Pokémon easily.\p"
-	.string "Well, it's time to head back to\n"
-	.string "the Lab.$"
+	.string "Your runner? He made the shore\n"
+	.string "and shoved off on a skiff.\p"
+	.string "Kanto boats wait past the reef.\n"
+	.string "Report to Birch, Corporal.$"
 
 Route103_Text_BrendanRoute103Pokemon:
-	.string "Brendan: Okay, so it's this one and\n"
-	.string "that one that live on Route 103…$"
+	.string "INDIGO: Easy, WURMPLE. Hold still...$"
 
 Route103_Text_BrendanLetsBattle:
-	.string "Hey, it's {PLAYER}!\p"
-	.string "…Oh, yeah, the sergeant gave\n"
-	.string "you a Devon Pokémon.\p"
-	.string "Since we're here, how about a little\n"
-	.string "battle?\p"
-	.string "I'll teach you what being a Trainer's\n"
-	.string "about!$"
+	.string "INDIGO: Relief corps. I patch them.\n"
+	.string "Your starter's hurt. Got a name?\p"
+	.string "No? Funny, for someone who does\n"
+	.string "everything you say.\p"
+	.string "Drill battle, Corporal. Let me\n"
+	.string "see how you treat that starter.$"
 
 Route103_Text_BrendanDefeated:
-	.string "Huh, {PLAYER}, you're not too shabby.$"
+	.string "INDIGO: Hm. You fight hard. Now hold\n"
+	.string "still while I patch you both.$"
 
 Route103_Text_BrendanTimeToHeadBack:
-	.string "Brendan: I think I get it.\n"
-	.string "I think I know why my dad has his eye\p"
-	.string "out for you now.\p"
-	.string "Look, your Pokémon already likes you,\n"
-	.string "even though you just got it.\p"
-	.string "{PLAYER}, I get the feeling that you\n"
-	.string "could befriend any Pokémon with ease.\p"
-	.string "We should head back to the Lab.$"
+	.string "Your runner? He made the shore\n"
+	.string "and shoved off on a skiff.\p"
+	.string "Kanto boats wait past the reef.\n"
+	.string "Report to Birch, Corporal.$"
 
 Route103_Text_ShouldHaveBroughtPotion:
 	.string "My Pokémon is staggeringly tired…\n"

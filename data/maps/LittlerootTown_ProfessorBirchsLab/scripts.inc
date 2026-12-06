@@ -19,9 +19,18 @@ LittlerootTown_ProfessorBirchsLab_MapScripts::
 	@ 4: Defeated rival on Route 103
 	@ 5: Received pokedex
 
+	@ State descriptions for VAR_TIDEBOOK_STATE
+	@ 0: Before the truck briefing
+	@ 1: Lab raid active (set by the truck)
+	@ 2: Lab cleared; Littleroot north exit open
+
 LittlerootTown_ProfessorBirchsLab_OnTransition:
+	setflag FLAG_HIDE_BIRCHS_LAB_GARNET
 	call Common_EventScript_SetupRivalGfxId
 	call ProfBirch_EventScript_UpdateLocation
+#if !IS_FRLG
+	call_if_eq VAR_TIDEBOOK_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_PrepRaid
+#endif
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 6, LittlerootTown_ProfessorBirchsLab_EventScript_SetAfterJohtoStarterLayout
 	goto_if_ge VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_SetJohtoStarterLayout
 	goto_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 3, LittlerootTown_ProfessorBirchsLab_EventScript_CheckReadyForJohtoStarter
@@ -96,6 +105,9 @@ LittlerootTown_ProfessorBirchsLab_EventScript_SetObjectPosForJohtoStarters::
 	end
 
 LittlerootTown_ProfessorBirchsLab_OnFrame:
+#if !IS_FRLG
+	map_script_2 VAR_TIDEBOOK_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_Raid
+#endif
 	map_script_2 VAR_BIRCH_LAB_STATE, 2, LittlerootTown_ProfessorBirchsLab_EventScript_GiveStarterEvent
 	map_script_2 VAR_BIRCH_LAB_STATE, 4, LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedexEvent
 	map_script_2 VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_ProfessorBirchsLab_EventScript_UpgradeToNationalDex
@@ -515,6 +527,7 @@ LittlerootTown_ProfessorBirchsLab_EventScript_GivePokedex::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, LittlerootTown_ProfessorBirchsLab_EventScript_MayGivePokeBalls
 	call_if_eq VAR_RESULT, FEMALE, LittlerootTown_ProfessorBirchsLab_EventScript_BrendanGivePokeBalls
+	call LittlerootTown_ProfessorBirchsLab_EventScript_GarnetOrders
 	setvar VAR_BIRCH_LAB_STATE, 5
 	setflag FLAG_ADVENTURE_STARTED
 	setvar VAR_OLDALE_TOWN_STATE, 1
@@ -561,6 +574,40 @@ LittlerootTown_ProfessorBirchsLab_EventScript_MayNoRoomForPokeBalls::
 LittlerootTown_ProfessorBirchsLab_EventScript_BrendanNoRoomForPokeBalls::
 	msgbox LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull, MSGBOX_DEFAULT
 	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_GarnetOrders::
+	closemessage
+	clearflag FLAG_HIDE_BIRCHS_LAB_GARNET
+	addobject LOCALID_BIRCHS_LAB_GARNET
+	applymovement LOCALID_BIRCHS_LAB_GARNET, LittlerootTown_ProfessorBirchsLab_Movement_GarnetEnter
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GarnetOrders, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_GARNET, LittlerootTown_ProfessorBirchsLab_Movement_GarnetExit
+	waitmovement 0
+	removeobject LOCALID_BIRCHS_LAB_GARNET
+	setflag FLAG_TIDEBOOK_ORDERS_DEVON
+	return
+
+@ (6, 11) just inside the door, up to (6, 6), one tile south of the player
+LittlerootTown_ProfessorBirchsLab_Movement_GarnetEnter:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_up
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Movement_GarnetExit:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
 
 LittlerootTown_ProfessorBirchsLab_Movement_RivalApproachPlayer:
 	walk_down
@@ -728,30 +775,17 @@ LittlerootTown_ProfessorBirchsLab_Text_BirchRivalGoneHome:
 	.string "you should get some rest at home.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeardYouBeatRivalTakePokedex:
-	.string "Prof. Birch: Oh, hi, {PLAYER}{KUN}!\p"
-	.string "I heard you beat {RIVAL} on\n"
-	.string "your first try. That's excellent!\p"
-	.string "{RIVAL}'s been helping with my research\n"
-	.string "for a long time.\p"
-	.string "{RIVAL} has an extensive history as\n"
-	.string "a Trainer already.\p"
-	.string "Here, {PLAYER}{KUN}, I ordered this for my\n"
-	.string "research, but I think you should have\p"
-	.string "this Pokédex.$"
+	.string "BIRCH: My son saved one page.\n"
+	.string "Each log you make rebuilds the rest.\p"
+	.string "BIRCH: Take this field registry.\n"
+	.string "Log every Pokémon you see out there.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ReceivedPokedex:
-	.string "{PLAYER} received the Pokédex!$"
+	.string "{PLAYER} received the REGISTRY!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_ExplainPokedex:
-	.string "Prof. Birch: The Pokédex is a high-tech\n"
-	.string "tool that automatically makes a record\p"
-	.string "of any Pokémon you meet or catch.\p"
-	.string "My kid, {RIVAL}, goes everywhere\n"
-	.string "with it.\p"
-	.string "Whenever my kid catches a rare Pokémon\n"
-	.string "and records its data in the Pokédex,\p"
-	.string "why, {RIVAL} looks for me while I'm out\n"
-	.string "doing fieldwork, and shows me.$"
+	.string "BIRCH: It records what you meet.\n"
+	.string "Bring the page back in one piece.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "Prof. Birch: Countless Pokémon\n"
@@ -760,46 +794,32 @@ LittlerootTown_ProfessorBirchsLab_Text_CountlessPokemonAwait:
 	.string "and do fieldwork again!$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayGotPokedexTooTakeThese:
-	.string "May: Oh, wow, {PLAYER}{KUN}!\n"
-	.string "You got a Pokédex, too!\p"
-	.string "That's great! Just like me!\n"
-	.string "I've got something for you, too!$"
+	.string "INDIGO: Take these BALLS, Corporal.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCutePokemonWithPokeBalls:
-	.string "May: It's fun if you can get a lot of\n"
-	.string "Pokémon!\p"
-	.string "I'm going to look all over the place\n"
-	.string "because I want different Pokémon.\p"
-	.string "If I find any cute Pokémon, I'll catch\n"
-	.string "them with Poké Balls!$"
+	.string "INDIGO: Try catching one,\n"
+	.string "not ordering it.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_OhYourBagsFull:
 	.string "Oh? Your Bag's full.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_MayWhereShouldIGoNext:
-	.string "May: I wonder where I should go look\n"
-	.string "for Pokémon next?$"
+	.string "INDIGO: Where should I look for\n"
+	.string "the next one to patch?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanGotPokedexTooTakeThese:
-	.string "Brendan: Huh…\n"
-	.string "So you got a Pokédex, too.\p"
-	.string "Well then, here.\n"
-	.string "I'll give you these.$"
+	.string "INDIGO: Take these BALLS, Corporal.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_CatchCoolPokemonWithPokeBalls:
-	.string "Brendan: You know it's more fun to\n"
-	.string "have a whole bunch of Pokémon.\p"
-	.string "I'm going to explore all over the place\n"
-	.string "to find different Pokémon.\p"
-	.string "If I find any cool Pokémon, you bet\n"
-	.string "I'll try to get them with Poké Balls.$"
+	.string "INDIGO: Try catching one,\n"
+	.string "not ordering it.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_HeyYourBagsFull:
 	.string "Hey, your Bag's full.$"
 
 LittlerootTown_ProfessorBirchsLab_Text_BrendanWhereShouldIGoNext:
-	.string "Brendan: Where should I look for\n"
-	.string "Pokémon next…$"
+	.string "INDIGO: Where should I look for\n"
+	.string "the next one to patch?$"
 
 LittlerootTown_ProfessorBirchsLab_Text_SeriousLookingMachine:
 	.string "It's a serious-looking machine.\n"
@@ -992,3 +1012,169 @@ LittlerootTown_ProfessorBirchsLab_Text_ScottAboardSSTidalCall:
 	.string "we meet. I'll be waiting!\p"
 	.string "… … … … … …\n"
 	.string "… … … … … Click!$"
+
+LittlerootTown_ProfessorBirchsLab_EventScript_PrepRaid::
+	setflag FLAG_HIDE_BIRCHS_LAB_AIDE
+	return
+
+LittlerootTown_ProfessorBirchsLab_EventScript_Raid::
+	lockall
+	goto_if_defeated TRAINER_UNDERTOW_LAB_CLAY, LittlerootTown_ProfessorBirchsLab_EventScript_RaidClay
+	goto_if_defeated TRAINER_UNDERTOW_LAB_SLATE, LittlerootTown_ProfessorBirchsLab_EventScript_RaidClay
+	applymovement LOCALID_PLAYER, LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterForRaid
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_BIRCHS_LAB_GRUNT_CLAY, Common_Movement_ExclamationMark
+	waitmovement 0
+LittlerootTown_ProfessorBirchsLab_EventScript_RaidClay::
+	goto_if_defeated TRAINER_UNDERTOW_LAB_CLAY, LittlerootTown_ProfessorBirchsLab_EventScript_RaidSlate
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_HoennsHere, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_LAST_TALKED, LOCALID_BIRCHS_LAB_GRUNT_CLAY
+	trainerbattle_single TRAINER_UNDERTOW_LAB_CLAY, LittlerootTown_ProfessorBirchsLab_Text_ZigzagoonCantRefuse, LittlerootTown_ProfessorBirchsLab_Text_ClayDefeat, LittlerootTown_ProfessorBirchsLab_EventScript_RaidSlate, NO_MUSIC
+LittlerootTown_ProfessorBirchsLab_EventScript_RaidSlate::
+	goto_if_defeated TRAINER_UNDERTOW_LAB_SLATE, LittlerootTown_ProfessorBirchsLab_EventScript_RaidFreeZigzagoon
+	setvar VAR_LAST_TALKED, LOCALID_BIRCHS_LAB_GRUNT_SLATE
+	trainerbattle_single TRAINER_UNDERTOW_LAB_SLATE, LittlerootTown_ProfessorBirchsLab_Text_WurmpleFights, LittlerootTown_ProfessorBirchsLab_Text_SlateDefeat, LittlerootTown_ProfessorBirchsLab_EventScript_RaidFreeZigzagoon, NO_MUSIC
+LittlerootTown_ProfessorBirchsLab_EventScript_RaidFreeZigzagoon::
+	playse SE_BALL
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_BrokeSilphHold, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_ZIGZAGOON, LittlerootTown_ProfessorBirchsLab_Movement_ZigzagoonHop
+	waitmovement 0
+	removeobject LOCALID_BIRCHS_LAB_ZIGZAGOON
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	applymovement LOCALID_BIRCHS_LAB_RUNNER, LittlerootTown_ProfessorBirchsLab_Movement_RunnerToDoor
+	waitmovement 0
+	applymovement LOCALID_BIRCHS_LAB_YOUNG_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_YoungBirchBlock
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GiveItBack, MSGBOX_DEFAULT
+	playse SE_PIN
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_GrabbedTornPage, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_KeepYourScrap, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BIRCHS_LAB_YOUNG_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_YoungBirchAside
+	waitmovement 0
+	applymovement LOCALID_BIRCHS_LAB_RUNNER, LittlerootTown_ProfessorBirchsLab_Movement_RunnerExit
+	waitmovement 0
+	removeobject LOCALID_BIRCHS_LAB_RUNNER
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	applymovement LOCALID_BIRCHS_LAB_BIRCH, LittlerootTown_ProfessorBirchsLab_Movement_ElderBirchApproach
+	waitmovement 0
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_TidebookTaken, MSGBOX_DEFAULT
+	msgbox LittlerootTown_ProfessorBirchsLab_Text_AfterHim, MSGBOX_DEFAULT
+	closemessage
+	setflag FLAG_HIDE_BIRCHS_LAB_RAIDERS
+	removeobject LOCALID_BIRCHS_LAB_GRUNT_CLAY
+	removeobject LOCALID_BIRCHS_LAB_GRUNT_SLATE
+	removeobject LOCALID_BIRCHS_LAB_YOUNG_BIRCH
+	clearflag FLAG_HIDE_BIRCHS_LAB_AIDE
+	addobject LOCALID_BIRCHS_LAB_AIDE
+	setvar VAR_TIDEBOOK_STATE, 2
+	releaseall
+	end
+
+LittlerootTown_ProfessorBirchsLab_Movement_PlayerEnterForRaid:
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Movement_ZigzagoonHop:
+	jump_in_place_down
+	jump_in_place_down
+	step_end
+
+@ (10, 10) -> (8, 11), stopped in front of the south door
+LittlerootTown_ProfessorBirchsLab_Movement_RunnerToDoor:
+	walk_fast_left
+	walk_fast_left
+	walk_fast_down
+	step_end
+
+@ Around the runner to (8, 12), in his path
+LittlerootTown_ProfessorBirchsLab_Movement_YoungBirchBlock:
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_down
+	walk_fast_left
+	face_up
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Movement_YoungBirchAside:
+	walk_fast_right
+	face_left
+	step_end
+
+@ Door tiles are elevation 0, so he stops on the row above and is removed
+LittlerootTown_ProfessorBirchsLab_Movement_RunnerExit:
+	walk_fast_down
+	step_end
+
+@ (6, 4) -> (6, 7), one tile above the player
+LittlerootTown_ProfessorBirchsLab_Movement_ElderBirchApproach:
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+LittlerootTown_ProfessorBirchsLab_Text_HoennsHere:
+	.string "GRUNT: Hoenn's here already?!\n"
+	.string "Silph ball, make it fight!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ZigzagoonCantRefuse:
+	.string "ZIGZAGOON can't refuse the order!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_ClayDefeat:
+	.string "GRUNT: Tch! It still had fight in\n"
+	.string "it. The ball saw to that.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_WurmpleFights:
+	.string "GRUNT: This WURMPLE fights for\n"
+	.string "Kanto now. Get it, bug!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_SlateDefeat:
+	.string "GRUNT: Fine! The book's already\n"
+	.string "out the back door!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_BrokeSilphHold:
+	.string "You broke the Silph ball's hold.\n"
+	.string "ZIGZAGOON shakes itself free.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_GiveItBack:
+	.string "Young BIRCH: Give it back!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_GrabbedTornPage:
+	.string "Young BIRCH grabbed a torn page!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_KeepYourScrap:
+	.string "GRUNT: Let go, brat! Keep your\n"
+	.string "scrap. The book's ours!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_TidebookTaken:
+	.string "BIRCH: The Tidebook! They took it!\n"
+	.string "Forty years tracking the silver one.$"
+
+LittlerootTown_ProfessorBirchsLab_Text_AfterHim:
+	.string "BIRCH: He's running for Route 103.\n"
+	.string "After him, Corporal!$"
+
+LittlerootTown_ProfessorBirchsLab_Text_GarnetOrders:
+	.string "GARNET: At ease, Corporal.\n"
+	.string "Good work in there.\p"
+	.string "The corps is stretched thin.\n"
+	.string "This medic rides with your unit.\p"
+	.string "INDIGO: Indigo. Relief corps.\n"
+	.string "Try to leave me less to patch.\p"
+	.string "GARNET: Orders. The report, the\n"
+	.string "torn page, and that spent ball.\p"
+	.string "All of it to DEVON in RUSTBORO.\n"
+	.string "Their brass needs to see this.\p"
+	.string "Move out, Corporal!$"

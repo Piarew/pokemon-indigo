@@ -4,8 +4,12 @@
 
 #define FLAG_0x020               0x020
 #define FLAG_0x021               0x021
+#define FLAG_HIDE_BIRCHS_LAB_RAIDERS  FLAG_0x020
+#define FLAG_HIDE_BIRCHS_LAB_AIDE     FLAG_0x021
 #define FLAG_0x022               0x022
 #define FLAG_0x023               0x023
+#define FLAG_HIDE_BIRCHS_LAB_GARNET   FLAG_0x022
+#define FLAG_TIDEBOOK_ORDERS_DEVON    FLAG_0x023
 #define FLAG_0x024               0x024
 #define FLAG_0x025               0x025
 #define FLAG_0x026               0x026

@@ -183,6 +183,42 @@
     },
     {
       "type": "trigger",
+      "x": 10,
+      "y": 0,
+      "elevation": 3,
+      "var": "VAR_TIDEBOOK_STATE",
+      "var_value": "1",
+      "script": "LittlerootTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 0,
+      "elevation": 3,
+      "var": "VAR_TIDEBOOK_STATE",
+      "var_value": "1",
+      "script": "LittlerootTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TIDEBOOK_STATE",
+      "var_value": "1",
+      "script": "LittlerootTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TIDEBOOK_STATE",
+      "var_value": "1",
+      "script": "LittlerootTown_EventScript_LabFirst"
+    },
+    {
+      "type": "trigger",
       "x": 8,
       "y": 9,
       "elevation": 3,

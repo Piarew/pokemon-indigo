@@ -382,14 +382,12 @@ OldaleTown_Text_FinishedSketchingFootprints:
 	.string "own footprints…$"
 
 OldaleTown_Text_MayLetsGoBack:
-	.string "May: {PLAYER}{KUN}!\n"
-	.string "Over here!\p"
-	.string "Let's hurry home!$"
+	.string "INDIGO: Corporal! Birch wants us\n"
+	.string "back at the lab. Let's go.$"
 
 OldaleTown_Text_BrendanLetsGoBack:
-	.string "Brendan: I'm heading back to my dad's\n"
-	.string "Lab now.\p"
-	.string "{PLAYER}, you should hustle back, too.$"
+	.string "INDIGO: Corporal! Birch wants us\n"
+	.string "back at the lab. Let's go.$"
 
 OldaleTown_Text_TownSign:
 	.string "Oldale Town\n"

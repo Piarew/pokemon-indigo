@@ -51,10 +51,10 @@
 
 #else
 
-#define FLAG_UNUSED_0x020    0x20 // Unused Flag
-#define FLAG_UNUSED_0x021    0x21 // Unused Flag
-#define FLAG_UNUSED_0x022    0x22 // Unused Flag
-#define FLAG_UNUSED_0x023    0x23 // Unused Flag
+#define FLAG_HIDE_BIRCHS_LAB_RAIDERS  0x20 // Hides lab grunts, the runner, Zigzagoon, and young Birch
+#define FLAG_HIDE_BIRCHS_LAB_AIDE     0x21 // Hides Birch's lab aide
+#define FLAG_HIDE_BIRCHS_LAB_GARNET   0x22 // Hides Sgt. Garnet in Birch's lab. Set on new game and on every lab entry.
+#define FLAG_TIDEBOOK_ORDERS_DEVON    0x23 // Set after Garnet orders the report, torn page, and spent ball to Devon.
 #define FLAG_UNUSED_0x024    0x24 // Unused Flag
 #define FLAG_UNUSED_0x025    0x25 // Unused Flag
 #define FLAG_UNUSED_0x026    0x26 // Unused Flag
@@ -1338,7 +1338,7 @@
 #define FLAG_UNUSED_0x4FF                                           0x4FF // Unused Flag
 
 // Trainer Flags
-// Trainer flags occupy 0x500 - 0x85F, the last 9 of which are unused
+// Trainer flags occupy 0x500 - 0x85F, the last 7 of which are unused
 // See constants/opponents.h. The values there + FLAG_TRAINER_FLAG_START are the flag IDs
 
 #define TRAINER_FLAGS_START                                         0x500

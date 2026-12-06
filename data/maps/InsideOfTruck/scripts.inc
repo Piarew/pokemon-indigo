@@ -65,7 +65,7 @@ InsideOfTruck_EventScript_MovingBox::
 InsideOfTruck_EventScript_Sergeant::
 	lock
 	faceplayer
-	msgbox InsideOfTruck_Text_DoorsMove, MSGBOX_DEFAULT
+	msgbox InsideOfTruck_Text_BirchsLabMove, MSGBOX_DEFAULT
 	release
 	end
 
@@ -74,10 +74,9 @@ InsideOfTruck_EventScript_Briefing::
 	turnobject LOCALID_PLAYER, DIR_NORTH
 	applymovement LOCALID_TRUCK_SERGEANT, Common_Movement_FacePlayer
 	waitmovement 0
-	msgbox InsideOfTruck_Text_EyesUp, MSGBOX_DEFAULT
-	msgbox InsideOfTruck_Text_BootsOnTheGround, MSGBOX_DEFAULT
-	msgbox InsideOfTruck_Text_DevonIssueBalls, MSGBOX_DEFAULT
-	msgbox InsideOfTruck_Text_DrawYourPartner, MSGBOX_DEFAULT
+	msgbox InsideOfTruck_Text_ListenUp, MSGBOX_DEFAULT
+	msgbox InsideOfTruck_Text_SeaLogs, MSGBOX_DEFAULT
+	msgbox InsideOfTruck_Text_PickDevonIssue, MSGBOX_DEFAULT
 	closemessage
 	setflag FLAG_SYS_POKEMON_GET
 	special ChooseStarterNoBattle
@@ -85,7 +84,7 @@ InsideOfTruck_EventScript_Briefing::
 #if !IS_FRLG
 	setmonmetlocation 0, MAPSEC_LITTLEROOT_TOWN
 #endif
-	msgbox InsideOfTruck_Text_GoodDraw, MSGBOX_DEFAULT
+	msgbox InsideOfTruck_Text_BallObeys, MSGBOX_DEFAULT
 	msgbox InsideOfTruck_Text_StandardIssueBoots, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	message InsideOfTruck_Text_ReceivedRunningShoes
@@ -115,7 +114,7 @@ InsideOfTruck_EventScript_Briefing::
 	waitstate
 	playse SE_TRUCK_DOOR
 	waitse
-	msgbox InsideOfTruck_Text_DoorsMove, MSGBOX_DEFAULT
+	msgbox InsideOfTruck_Text_DoorsOpening, MSGBOX_DEFAULT
 	setflag FLAG_RESCUED_BIRCH
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_ZIGZAGOON_BATTLE
 	setflag FLAG_HIDE_ROUTE_101_BIRCH_STARTERS_BAG
@@ -127,27 +126,23 @@ InsideOfTruck_EventScript_Briefing::
 	setvar VAR_ROUTE101_STATE, 3
 	setvar VAR_LITTLEROOT_RIVAL_STATE, 3
 	setvar VAR_LITTLEROOT_TOWN_STATE, 2
+	setvar VAR_TIDEBOOK_STATE, 1
 	goto InsideOfTruck_EventScript_SetIntroFlags
 	end
 
-InsideOfTruck_Text_EyesUp:
-	.string "Eyes up, {PLAYER}. Drop point is\n"
-	.string "Littleroot Town. Two minutes out.$"
+InsideOfTruck_Text_ListenUp:
+	.string "GARNET: Listen up, recruits!\n"
+	.string "Kanto raiders hit Birch's lab.$"
 
-InsideOfTruck_Text_BootsOnTheGround:
-	.string "Command wants boots on the ground\n"
-	.string "before dark. Devon packed your kit.$"
+InsideOfTruck_Text_SeaLogs:
+	.string "They're after his sea logs.\n"
+	.string "They do NOT reach the water.$"
 
-InsideOfTruck_Text_DevonIssueBalls:
-	.string "Three Devon-issue balls, factory\n"
-	.string "sealed. Whatever you draw obeys.$"
+InsideOfTruck_Text_PickDevonIssue:
+	.string "Pick your Devon issue. Now!$"
 
-InsideOfTruck_Text_DrawYourPartner:
-	.string "Draw your partner. Make it count.$"
-
-InsideOfTruck_Text_GoodDraw:
-	.string "Good draw. The seal holds, so it\n"
-	.string "follows every order you give.$"
+InsideOfTruck_Text_BallObeys:
+	.string "That ball makes it obey. Good.$"
 
 InsideOfTruck_Text_StandardIssueBoots:
 	.string "Standard-issue boots. When the\n"
@@ -164,8 +159,11 @@ InsideOfTruck_Text_DoorsInThree:
 	.string "Clock's good. Doors in three...\n"
 	.string "two...$"
 
-InsideOfTruck_Text_DoorsMove:
-	.string "Doors! Move, move, move!$"
+InsideOfTruck_Text_DoorsOpening:
+	.string "Doors opening! Go, go, go!$"
+
+InsideOfTruck_Text_BirchsLabMove:
+	.string "Birch's lab, Corporal! Move!$"
 
 InsideOfTruck_Text_BoxPrintedWithMonLogo:
 	.string "Devon supply crate. Stenciled:\n"

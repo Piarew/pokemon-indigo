@@ -17,7 +17,7 @@ LittlerootTown_MapScripts::
 	@ 4: Told to go set clock
 	@ 5: Entered 2F to set clock
 	@ 6: Set clock
-	@ 7: Told to go meet rival
+	@ 7: Told to clear Birch's lab
 
 	@ State descriptions for VAR_LITTLEROOT_HOUSES_STATE_MAY
 	@                    and VAR_LITTLEROOT_HOUSES_STATE_BRENDAN
@@ -132,9 +132,17 @@ LittlerootTown_EventScript_GoInsideWithMom::
 	return
 
 LittlerootTown_EventScript_DeploymentOrders::
-	msgbox LittlerootTown_Text_DeployedLinkUpRoute103, MSGBOX_DEFAULT
-	msgbox LittlerootTown_Text_ReportToBirchsLab, MSGBOX_DEFAULT
+	msgbox LittlerootTown_Text_GarnetLabSouth, MSGBOX_DEFAULT
 	setvar VAR_LITTLEROOT_INTRO_STATE, 7
+	releaseall
+	end
+
+LittlerootTown_EventScript_LabFirst::
+	lockall
+	msgbox LittlerootTown_Text_LabFirst, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, LittlerootTown_Movement_PushPlayerBackFromRoute
+	waitmovement 0
 	releaseall
 	end
 
@@ -847,13 +855,13 @@ LittlerootTown_EventScript_GiveRunningShoes::
 	delay 30
 	return
 
-LittlerootTown_Text_DeployedLinkUpRoute103:
-	.string "Deployed! Another recruit holds\n"
-	.string "Route 103. Link up with them.$"
+LittlerootTown_Text_GarnetLabSouth:
+	.string "GARNET: Lab's on the south side.\n"
+	.string "Clear it, Corporal!$"
 
-LittlerootTown_Text_ReportToBirchsLab:
-	.string "Then report to Prof. Birch's lab\n"
-	.string "in town. Move out, {PLAYER}!$"
+LittlerootTown_Text_LabFirst:
+	.string "GARNET: Corporal! The lab first!\n"
+	.string "That's an order!$"
 
 LittlerootTown_Text_WaitPlayer:
 	.string "Mom: Wait, {PLAYER}!$"
