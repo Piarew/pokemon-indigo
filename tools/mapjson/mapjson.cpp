@@ -849,7 +849,9 @@ void process_groups(string groups_filepath, vector<string> &map_filepaths, strin
         }
         string map_name = json_to_string(map_data, "name");
 
-        if ((version == "emerald" && region != "REGION_HOENN")
+        // Indigo: Emerald build carries FRLG-layout Kanto/Johto maps.
+        // Johto maps are tagged REGION_KANTO, so both regions are valid.
+        if ((version == "emerald" && region != "REGION_HOENN" && region != "REGION_KANTO")
          || (version == "firered" && region != "REGION_KANTO")) {
             invalid_maps.push_back(map_name);
         }
@@ -889,7 +891,9 @@ string generate_layout_headers_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald")
+        // Indigo: Emerald build carries FRLG-layout Kanto/Johto maps.
+        // isFrlg and border size below still follow this layout's own layout_version.
+        if ((version == "emerald" && layout_version != "emerald" && layout_version != "frlg")
          || (version == "firered" && layout_version != "frlg"))
             continue;
         string layoutName = json_to_string(layout, "name");
@@ -947,7 +951,9 @@ string generate_layouts_table_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg")) {
+        // Indigo: Emerald build carries FRLG-layout Kanto/Johto maps.
+        if ((version == "emerald" && layout_version != "emerald" && layout_version != "frlg")
+         || (version == "firered" && layout_version != "frlg")) {
             text << "\t.4byte NULL\n";
         } else {
             string layout_name = json_to_string(layout, "name", true);
