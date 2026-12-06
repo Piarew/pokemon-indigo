@@ -86,6 +86,7 @@ CeruleanCity_Gym_Text_ExplainTM03::
 	.string "Use it on an aquatic Pokémon!$"
 
 CeruleanCity_Gym_Text_ExplainCascadeBadge::
+#if IS_FRLG
 	.string "The Cascadebadge makes all\n"
 	.string "Pokémon up to Lv. 30 obey.\p"
 	.string "That includes even outsiders you\n"
@@ -95,6 +96,17 @@ CeruleanCity_Gym_Text_ExplainCascadeBadge::
 	.string "You can Cut down small trees to\n"
 	.string "open new pathways.\p"
 	.string "You can also have my favorite TM.$"
+#else
+	.string "The Cascadeseal makes all\n"
+	.string "Pokémon up to Lv. 30 obey.\p"
+	.string "That includes even outsiders you\n"
+	.string "got in trades.\p"
+	.string "There's more. You can now use Cut\n"
+	.string "anytime, even out of battle.\p"
+	.string "You can Cut down small trees to\n"
+	.string "open new pathways.\p"
+	.string "You can also have my favorite TM.$"
+#endif
 
 CeruleanCity_Gym_Text_ReceivedTM03FromMisty::
 	.string "{PLAYER} received TM03\n"
@@ -104,11 +116,19 @@ CeruleanCity_Gym_Text_BetterMakeRoomForThis::
 	.string "You better make room for this!$"
 
 CeruleanCity_Gym_Text_MistyDefeat::
+#if IS_FRLG
 	.string "Wow!\n"
 	.string "You're too much!\p"
 	.string "All right!\p"
 	.string "You can have the Cascadebadge to\n"
 	.string "show you beat me.$"
+#else
+	.string "Wow!\n"
+	.string "You're too much!\p"
+	.string "All right!\p"
+	.string "You can have the Cascadeseal to\n"
+	.string "show you beat me.$"
+#endif
 
 CeruleanCity_Gym_Text_DianaIntro::
 	.string "What? You?\n"

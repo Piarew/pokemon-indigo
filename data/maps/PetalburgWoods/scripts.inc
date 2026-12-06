@@ -440,10 +440,17 @@ PetalburgWoods_Text_HiddenItemsExplanation:
 	.string "walking.$"
 
 PetalburgWoods_Text_TryUsingThisItem:
+#if IS_FRLG
 	.string "Oh, neat!\n"
 	.string "That's the Badge from Rustboro Gym!\p"
 	.string "You must be a Trainer.\n"
 	.string "You should try using this item.$"
+#else
+	.string "Oh, neat!\n"
+	.string "That's the Seal from Rustboro Gym!\p"
+	.string "You must be a Trainer.\n"
+	.string "You should try using this item.$"
+#endif
 
 PetalburgWoods_Text_MiracleSeedExplanation:
 	.string "It's a Miracle Seed.\n"

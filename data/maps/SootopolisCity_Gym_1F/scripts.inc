@@ -188,11 +188,19 @@ SootopolisCity_Gym_1F_Text_GymGuideAdvice:
 	.string "go for it yourself!$"
 
 SootopolisCity_Gym_1F_Text_GymGuidePostVictory:
+#if IS_FRLG
 	.string "Yow! You've beaten even Juan, who\n"
 	.string "was supposedly the best in all Hoenn!\p"
 	.string "Okay! Check out your Trainer Card.\p"
 	.string "If you've gotten all the Badges, you're\n"
 	.string "set for the Pokémon League challenge!$"
+#else
+	.string "Yow! You've beaten even Juan, who\n"
+	.string "was supposedly the best in all Hoenn!\p"
+	.string "Okay! Check out your Trainer Card.\p"
+	.string "If you've gotten all the Seals, you're\n"
+	.string "set for the Pokémon League challenge!$"
+#endif
 
 SootopolisCity_Gym_1F_Text_JuanIntro:
 	.string "Let me ask you.\n"
@@ -218,6 +226,7 @@ SootopolisCity_Gym_1F_Text_JuanIntro:
 @ after, as well as the otherwise unused array after that. One wonders if that's the reason for
 @ the existence of that unused array of ints.
 SootopolisCity_Gym_1F_Text_JuanDefeat:
+#if IS_FRLG
 	.string "Ahahaha, excellent!\n"
 	.string "Very well, you are the winner.\p"
 	.string "From you, I sense the brilliant shine\n"
@@ -231,12 +240,33 @@ SootopolisCity_Gym_1F_Text_JuanDefeat:
 	.string "Hahaha, I merely jest!\p"
 	.string "Rather than my clothes, I shall reward\n"
 	.string "you with this, the Rain Badge!$"
+#else
+	.string "Ahahaha, excellent!\n"
+	.string "Very well, you are the winner.\p"
+	.string "From you, I sense the brilliant shine\n"
+	.string "of skill that will overcome all.\p"
+	.string "However, compared with me or even\n"
+	.string "Wallace, you are lacking in elegance.\p"
+	.string "Perhaps I should make you a loan\n"
+	.string "of my outfit?\p"
+	.string "… … … … … …\n"
+	.string "… … … … … …\p"
+	.string "Hahaha, I merely jest!\p"
+	.string "Rather than my clothes, I shall reward\n"
+	.string "you with this, the Rain Seal!$"
+#endif
 
 SootopolisCity_Gym_1F_Text_ReceivedRainBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Rain Badge\n"
 	.string "from Juan.$"
+#else
+	.string "{PLAYER} received the Rain Seal\n"
+	.string "from Juan.$"
+#endif
 
 SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
+#if IS_FRLG
 	.string "Having the Rain Badge shall assure you\n"
 	.string "the full obedience of all your Pokémon\p"
 	.string "to your every command.\p"
@@ -245,6 +275,16 @@ SootopolisCity_Gym_1F_Text_ExplainRainBadgeTakeThis:
 	.string "walls of cascading water.\p"
 	.string "And, so that you never forget the\n"
 	.string "battle we shared, take this…$"
+#else
+	.string "Having the Rain Seal shall assure you\n"
+	.string "the full obedience of all your Pokémon\p"
+	.string "to your every command.\p"
+	.string "The Rain Seal also allows the use\n"
+	.string "of the HM move Waterfall to scale\p"
+	.string "walls of cascading water.\p"
+	.string "And, so that you never forget the\n"
+	.string "battle we shared, take this…$"
+#endif
 
 SootopolisCity_Gym_1F_Text_ExplainWaterPulse:
 	.string "The Technical Machine I handed you\n"
@@ -258,6 +298,7 @@ SootopolisCity_Gym_1F_Text_RegisteredJuan:
 	.string "in the PokéNav.$"
 
 SootopolisCity_Gym_1F_Text_JuanPostBattle:
+#if IS_FRLG
 	.string "The Trainers who have gathered all\n"
 	.string "the Gym Badges of Hoenn should make\p"
 	.string "way to the ultimate destination.\p"
@@ -266,13 +307,31 @@ SootopolisCity_Gym_1F_Text_JuanPostBattle:
 	.string "of Hoenn, to the island Ever Grande.\p"
 	.string "There, you shall find the Pokémon\n"
 	.string "League.$"
+#else
+	.string "The Trainers who have gathered all\n"
+	.string "the Gym Seals of Hoenn should make\p"
+	.string "way to the ultimate destination.\p"
+	.string "The Pokémon League.\p"
+	.string "Travel to the easternmost reaches\n"
+	.string "of Hoenn, to the island Ever Grande.\p"
+	.string "There, you shall find the Pokémon\n"
+	.string "League.$"
+#endif
 
 SootopolisCity_Gym_1F_Text_GoGetFortreeBadge:
+#if IS_FRLG
 	.string "There remains but one Badge to\n"
 	.string "obtain in Hoenn.\p"
 	.string "If you wish to challenge the Pokémon\n"
 	.string "League, you must obtain the last\p"
 	.string "Badge from the Gym in Fortree.$"
+#else
+	.string "There remains but one Seal to\n"
+	.string "obtain in Hoenn.\p"
+	.string "If you wish to challenge the Pokémon\n"
+	.string "League, you must obtain the last\p"
+	.string "Seal from the Gym in Fortree.$"
+#endif
 
 SootopolisCity_Gym_1F_Text_GymStatue:
 	.string "Sootopolis City Pokémon Gym$"

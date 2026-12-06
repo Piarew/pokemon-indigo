@@ -104,6 +104,7 @@ RustboroCity_Gym_EventScript_RegisterRoxanne::
 	end
 
 RustboroCity_Gym_Text_GymGuideAdvice:
+#if IS_FRLG
 	.string "Yo, how's it going?\p"
 	.string "Listen, my friend!\n"
 	.string "Would you like to become the Champion?\p"
@@ -124,8 +125,31 @@ RustboroCity_Gym_Text_GymGuideAdvice:
 	.string "Come see me afterwards, if you beat\n"
 	.string "the Gym Leader.\p"
 	.string "Well, go for it!$"
+#else
+	.string "Yo, how's it going?\p"
+	.string "Listen, my friend!\n"
+	.string "Would you like to become the Champion?\p"
+	.string "I'm no Trainer, not me, but I can\n"
+	.string "sure give you winning advice.\p"
+	.string "That's settled, then! We'll aim for the\n"
+	.string "Pokémon Championship together!\p"
+	.string "It's your job as a Trainer to collect\n"
+	.string "Gym Seals, am I right?\p"
+	.string "But Gym Leaders aren't pushovers!\p"
+	.string "And that's where I come in!\n"
+	.string "I'm here to provide expert advice!\p"
+	.string "Roxanne, the Gym Leader, is a user\n"
+	.string "of Rock-type Pokémon.\p"
+	.string "The Rock type is very durable, but\n"
+	.string "it can't stand Water-type and\p"
+	.string "Grass-type moves.\p"
+	.string "Come see me afterwards, if you beat\n"
+	.string "the Gym Leader.\p"
+	.string "Well, go for it!$"
+#endif
 
 RustboroCity_Gym_Text_GymGuidePostVictory:
+#if IS_FRLG
 	.string "Whoa! What a breathtaking victory!\n"
 	.string "My cheering must've worked!\p"
 	.string "Great!\n"
@@ -136,6 +160,18 @@ RustboroCity_Gym_Text_GymGuidePostVictory:
 	.string "You've climbed the first step on\n"
 	.string "the stairs to the Championship!\p"
 	.string "That's got to feel awesome!$"
+#else
+	.string "Whoa! What a breathtaking victory!\n"
+	.string "My cheering must've worked!\p"
+	.string "Great!\n"
+	.string "Check your Trainer Card.\p"
+	.string "The Stone Seal you got should be\n"
+	.string "properly recorded on it.\p"
+	.string "In other words…\p"
+	.string "You've climbed the first step on\n"
+	.string "the stairs to the Championship!\p"
+	.string "That's got to feel awesome!$"
+#endif
 
 RustboroCity_Gym_Text_JoshIntro:
 	.string "Don't take us Gym Trainers lightly!\n"
@@ -185,6 +221,7 @@ RustboroCity_Gym_Text_RoxanneIntro:
 	.string "battle, and with which Pokémon?$"
 
 RustboroCity_Gym_Text_RoxanneDefeat:
+#if IS_FRLG
 	.string "So…\n"
 	.string "I lost…\p"
 	.string "It seems that I still have much more\n"
@@ -195,17 +232,42 @@ RustboroCity_Gym_Text_RoxanneDefeat:
 	.string "if they defeat a Gym Leader.\p"
 	.string "Please accept the official Pokémon\n"
 	.string "League Stone Badge.$"
+#else
+	.string "So…\n"
+	.string "I lost…\p"
+	.string "It seems that I still have much more\n"
+	.string "to learn…\p"
+	.string "I understand.\p"
+	.string "The Pokémon League's rules state\n"
+	.string "that Trainers are to be given this\p"
+	.string "if they defeat a Gym Leader.\p"
+	.string "Please accept the official Pokémon\n"
+	.string "League Stone Seal.$"
+#endif
 
 RustboroCity_Gym_Text_ReceivedStoneBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Stone Badge\n"
 	.string "from Roxanne.$"
+#else
+	.string "{PLAYER} received the Stone Seal\n"
+	.string "from Roxanne.$"
+#endif
 
 RustboroCity_Gym_Text_StoneBadgeInfoTakeThis:
+#if IS_FRLG
 	.string "The Stone Badge heightens the Attack\n"
 	.string "power of your Pokémon.\p"
 	.string "It also enables them to use the HM move\n"
 	.string "Cut outside of battle.\p"
 	.string "Please take this with you, too.$"
+#else
+	.string "The Stone Seal heightens the Attack\n"
+	.string "power of your Pokémon.\p"
+	.string "It also enables them to use the HM move\n"
+	.string "Cut outside of battle.\p"
+	.string "Please take this with you, too.$"
+#endif
 
 RustboroCity_Gym_Text_ExplainRockTomb:
 	.string "That Technical Machine, TM39,\n"

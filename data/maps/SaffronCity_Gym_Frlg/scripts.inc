@@ -108,12 +108,21 @@ SaffronCity_Gym_Text_SabrinaIntro::
 	.string "I will show you my powers!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 SaffronCity_Gym_Text_SabrinaDefeat::
+#if IS_FRLG
 	.string "This loss shocks me!\n"
 	.string "But, a loss is a loss.\p"
 	.string "I admit, I didn't work hard enough\n"
 	.string "to win.\p"
 	.string "Your victory has earned you the\n"
 	.string "Marshbadge.$"
+#else
+	.string "This loss shocks me!\n"
+	.string "But, a loss is a loss.\p"
+	.string "I admit, I didn't work hard enough\n"
+	.string "to win.\p"
+	.string "Your victory has earned you the\n"
+	.string "Marshseal.$"
+#endif
 
 SaffronCity_Gym_Text_SabrinaPostBattle::
 	.string "Psychic power isn't something that\n"
@@ -122,6 +131,7 @@ SaffronCity_Gym_Text_SabrinaPostBattle::
 	.string "People just don't realize it.$"
 
 SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis::
+#if IS_FRLG
 	.string "The Marshbadge makes Pokémon up\n"
 	.string "to Lv. 70 obey you.\p"
 	.string "Stronger Pokémon will become wild,\n"
@@ -129,6 +139,15 @@ SaffronCity_Gym_Text_ExplainMarshBadgeTakeThis::
 	.string "Just don't raise your Pokémon too\n"
 	.string "much to avoid that problem.\p"
 	.string "Wait, please take this TM with you.$"
+#else
+	.string "The Marshseal makes Pokémon up\n"
+	.string "to Lv. 70 obey you.\p"
+	.string "Stronger Pokémon will become wild,\n"
+	.string "ignoring your orders in battle.\p"
+	.string "Just don't raise your Pokémon too\n"
+	.string "much to avoid that problem.\p"
+	.string "Wait, please take this TM with you.$"
+#endif
 
 SaffronCity_Gym_Text_ReceivedTM04FromSabrina::
 	.string "{PLAYER} received TM04 from\n"

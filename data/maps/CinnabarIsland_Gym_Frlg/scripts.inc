@@ -717,9 +717,15 @@ CinnabarIsland_Gym_Text_BlaineIntro::
 	.string "You better have Burn Heal!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 CinnabarIsland_Gym_Text_BlaineDefeat::
+#if IS_FRLG
 	.string "I have burned down to nothing!\n"
 	.string "Not even ashes remain!\p"
 	.string "You have earned the Volcanobadge.$"
+#else
+	.string "I have burned down to nothing!\n"
+	.string "Not even ashes remain!\p"
+	.string "You have earned the Volcanoseal.$"
+#endif
 
 CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove::
 	.string "Fire Blast is the ultimate fire\n"
@@ -727,10 +733,17 @@ CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove::
 	.string "Don't waste it on Water Pokémon.$"
 
 CinnabarIsland_Gym_Text_ExplainVolcanoBadge::
+#if IS_FRLG
 	.string "Hah!\p"
 	.string "The Volcanobadge heightens the\n"
 	.string "Special stats of your Pokémon.\p"
 	.string "Here, you can have this, too!$"
+#else
+	.string "Hah!\p"
+	.string "The Volcanoseal heightens the\n"
+	.string "Special stats of your Pokémon.\p"
+	.string "Here, you can have this, too!$"
+#endif
 
 CinnabarIsland_Gym_Text_ReceivedTM38FromBlaine::
 	.string "{PLAYER} received TM38\n"
@@ -871,8 +884,13 @@ CinnabarIsland_Gym_Text_QuizQuestion1::
 	.string "Caterpie evolves into Metapod?$"
 
 CinnabarIsland_Gym_Text_QuizQuestion2::
+#if IS_FRLG
 	.string "There are nine certified Pokémon\n"
 	.string "League Badges?$"
+#else
+	.string "There are nine certified Pokémon\n"
+	.string "League Seals?$"
+#endif
 
 CinnabarIsland_Gym_Text_QuizQuestion3::
 	.string "Poliwag evolves three times?$"

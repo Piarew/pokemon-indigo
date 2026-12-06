@@ -325,10 +325,16 @@ LavaridgeTown_Gym_1F_Text_FlanneryDefeat:
 	.string "For that, you deserve this.$"
 
 LavaridgeTown_Gym_1F_Text_ReceivedHeatBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Heat Badge\n"
 	.string "from Flannery.$"
+#else
+	.string "{PLAYER} received the Heat Seal\n"
+	.string "from Flannery.$"
+#endif
 
 LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
+#if IS_FRLG
 	.string "If you have a Heat Badge, all Pokémon\n"
 	.string "up to Level 50, even those you get in\p"
 	.string "trades from other people, will obey\n"
@@ -337,6 +343,16 @@ LavaridgeTown_Gym_1F_Text_ExplainHeatBadgeTakeThis:
 	.string "Strength outside of battle.\p"
 	.string "This is a token of my appreciation.\n"
 	.string "Don't be shy about taking it!$"
+#else
+	.string "If you have a Heat Seal, all Pokémon\n"
+	.string "up to Level 50, even those you get in\p"
+	.string "trades from other people, will obey\n"
+	.string "you completely.\p"
+	.string "And, it lets Pokémon use the HM move\n"
+	.string "Strength outside of battle.\p"
+	.string "This is a token of my appreciation.\n"
+	.string "Don't be shy about taking it!$"
+#endif
 
 LavaridgeTown_Gym_1F_Text_ExplainOverheat:
 	.string "That TM50 contains Overheat.\p"

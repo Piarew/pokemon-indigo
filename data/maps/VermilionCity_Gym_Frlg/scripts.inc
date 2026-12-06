@@ -302,12 +302,21 @@ VermilionCity_Gym_Text_LtSurgePostBattle::
 	.string "type Pokémon!$"
 
 VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis::
+#if IS_FRLG
 	.string "The Thunderbadge cranks up your\n"
 	.string "Pokémon's Speed!\p"
 	.string "It also lets your Pokémon Fly\n"
 	.string "lightning-quick anytime, kid!\p"
 	.string "You're special, kid!\n"
 	.string "Take this!$"
+#else
+	.string "The Thunderseal cranks up your\n"
+	.string "Pokémon's Speed!\p"
+	.string "It also lets your Pokémon Fly\n"
+	.string "lightning-quick anytime, kid!\p"
+	.string "You're special, kid!\n"
+	.string "Take this!$"
+#endif
 
 VermilionCity_Gym_Text_ReceivedTM34FromLtSurge::
 	.string "{PLAYER} received TM34\n"
@@ -321,9 +330,15 @@ VermilionCity_Gym_Text_MakeRoomInYourBag::
 	.string "Yo, kid, make room in your Bag!$"
 
 VermilionCity_Gym_Text_LtSurgeDefeat::
+#if IS_FRLG
 	.string "Now that's a shocker!\p"
 	.string "You're the real deal, kid!\p"
 	.string "Fine, then, take the Thunderbadge!$"
+#else
+	.string "Now that's a shocker!\p"
+	.string "You're the real deal, kid!\p"
+	.string "Fine, then, take the Thunderseal!$"
+#endif
 
 VermilionCity_Gym_Text_TuckerIntro::
 	.string "When I was in the Army, Lt. Surge\n"

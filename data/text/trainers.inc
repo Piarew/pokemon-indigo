@@ -1089,8 +1089,13 @@ Route110_Text_JasmineDefeated:
 	.string "I'm worried about muscle cramps…$"
 
 Route110_Text_JasminePostBattle:
+#if IS_FRLG
 	.string "Oh, you have some Gym Badges?\n"
 	.string "No wonder you're so strong!$"
+#else
+	.string "Oh, you have some Gym Seals?\n"
+	.string "No wonder you're so strong!$"
+#endif
 
 Route110_Text_EdwardIntro:
 	.string "I have foreseen your intentions!\n"
@@ -3349,17 +3354,29 @@ Route123_Text_WendyPostBattle:
 	.string "Your strength is marvelous!$"
 
 Route123_Text_BraxtonIntro:
+#if IS_FRLG
 	.string "You seem to have a big collection\n"
 	.string "of Gym Badges.\p"
 	.string "Let me see if you're actually worthy of\n"
 	.string "those Badges!$"
+#else
+	.string "You seem to have a big collection\n"
+	.string "of Gym Seals.\p"
+	.string "Let me see if you're actually worthy of\n"
+	.string "those Seals!$"
+#endif
 
 Route123_Text_BraxtonDefeat:
 	.string "Oh, you're worthy, all right!$"
 
 Route123_Text_BraxtonPostBattle:
+#if IS_FRLG
 	.string "You did your Badges proud in that\n"
 	.string "match!$"
+#else
+	.string "You did your Seals proud in that\n"
+	.string "match!$"
+#endif
 
 Route123_Text_VioletIntro:
 	.string "They say that good times are filled\n"
@@ -4236,9 +4253,15 @@ Route128_Text_WayneDefeat:
 	.string "I'm crestfallen!$"
 
 Route128_Text_WaynePostBattle:
+#if IS_FRLG
 	.string "Awww, phooey!\p"
 	.string "My Pokémon knows Waterfall, but\n"
 	.string "I don't have the Sootopolis Gym Badge!$"
+#else
+	.string "Awww, phooey!\p"
+	.string "My Pokémon knows Waterfall, but\n"
+	.string "I don't have the Sootopolis Gym Seal!$"
+#endif
 
 Route128_Text_HarrisonIntro:
 	.string "You're looking awfully tough.\n"

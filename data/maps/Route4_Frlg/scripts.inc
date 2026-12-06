@@ -89,9 +89,18 @@ Text_MegaKickTaught::
 	.string "only simple punching over there.$"
 
 Route4_Text_PeopleLikeAndRespectBrock::
+#if IS_FRLG
 	.string "Oh, wow, that's the Boulderbadge!\n"
 	.string "You got it from Brock, didn't you?\p"
 	.string "Brock is cool. He's not just tough.\n"
 	.string "People like and respect him.\p"
 	.string "I want to become a Gym Leader\n"
 	.string "like him.$"
+#else
+	.string "Oh, wow, that's the Boulderseal!\n"
+	.string "You got it from Brock, didn't you?\p"
+	.string "Brock is cool. He's not just tough.\n"
+	.string "People like and respect him.\p"
+	.string "I want to become a Gym Leader\n"
+	.string "like him.$"
+#endif

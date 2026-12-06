@@ -130,11 +130,19 @@ ViridianCity_Gym_Text_GiovanniIntro::
 	.string "Giovanni, the greatest Trainer!{PLAY_BGM}{MUS_RG_ENCOUNTER_ROCKET}$"
 
 ViridianCity_Gym_Text_GiovanniDefeat::
+#if IS_FRLG
 	.string "Ha!\n"
 	.string "That was a truly intense fight.\p"
 	.string "You have won!\p"
 	.string "As proof, here is the Earthbadge!\n"
 	.string "{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}$"
+#else
+	.string "Ha!\n"
+	.string "That was a truly intense fight.\p"
+	.string "You have won!\p"
+	.string "As proof, here is the Earthseal!\n"
+	.string "{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}$"
+#endif
 
 ViridianCity_Gym_Text_GiovanniPostBattle::
 	.string "Having lost in this fashion, \n"
@@ -148,6 +156,7 @@ ViridianCity_Gym_Text_GiovanniPostBattle::
 	.string "Farewell!$"
 
 ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis::
+#if IS_FRLG
 	.string "The Earthbadge makes Pokémon of\n"
 	.string "any level obey without question.\p"
 	.string "It is evidence of your mastery as\n"
@@ -157,6 +166,17 @@ ViridianCity_Gym_Text_ExplainEarthBadgeTakeThis::
 	.string "Also, take this TM.\p"
 	.string "Consider it a gift for your Pokémon\n"
 	.string "League challenge.$"
+#else
+	.string "The Earthseal makes Pokémon of\n"
+	.string "any level obey without question.\p"
+	.string "It is evidence of your mastery as\n"
+	.string "a Pokémon Trainer.\p"
+	.string "With it, you can challenge the\n"
+	.string "Pokémon League.\p"
+	.string "Also, take this TM.\p"
+	.string "Consider it a gift for your Pokémon\n"
+	.string "League challenge.$"
+#endif
 
 ViridianCity_Gym_Text_ReceivedTM26FromGiovanni::
 	.string "{PLAYER} received TM26\n"

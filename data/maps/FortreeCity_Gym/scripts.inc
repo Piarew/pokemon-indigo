@@ -243,17 +243,31 @@ FortreeCity_Gym_Text_WinonaIntro:
 	.string "of Bird Pokémon and I!$"
 
 FortreeCity_Gym_Text_WinonaDefeat:
+#if IS_FRLG
 	.string "Never before have I seen a Trainer\n"
 	.string "command Pokémon with more grace\p"
 	.string "than I…\p"
 	.string "In recognition of your prowess,\n"
 	.string "I present to you this Gym Badge.$"
+#else
+	.string "Never before have I seen a Trainer\n"
+	.string "command Pokémon with more grace\p"
+	.string "than I…\p"
+	.string "In recognition of your prowess,\n"
+	.string "I present to you this Gym Seal.$"
+#endif
 
 FortreeCity_Gym_Text_ReceivedFeatherBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Feather Badge\n"
 	.string "from Winona.$"
+#else
+	.string "{PLAYER} received the Feather Seal\n"
+	.string "from Winona.$"
+#endif
 
 FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
+#if IS_FRLG
 	.string "With the Feather Badge, all Pokémon up\n"
 	.string "to Lv 70, even those received through\p"
 	.string "trades, will obey your every command.\p"
@@ -261,6 +275,15 @@ FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
 	.string "the HM move Fly outside of battle.\p"
 	.string "And this…\n"
 	.string "This is a gift from me.$"
+#else
+	.string "With the Feather Seal, all Pokémon up\n"
+	.string "to Lv 70, even those received through\p"
+	.string "trades, will obey your every command.\p"
+	.string "You will also be able to use\n"
+	.string "the HM move Fly outside of battle.\p"
+	.string "And this…\n"
+	.string "This is a gift from me.$"
+#endif
 
 FortreeCity_Gym_Text_ExplainAerialAce:
 	.string "TM40 contains Aerial Ace.\p"

@@ -274,7 +274,11 @@ static const u8 gText_MysteryEventsCantUse[] = _("Mystery Events can't be used w
 static const u8 gText_ContinueMenuPlayer[] = _("Player");
 static const u8 gText_ContinueMenuTime[] = _("Time");
 static const u8 gText_ContinueMenuPokedex[] = _("Pokédex");
+#if IS_FRLG
 static const u8 gText_ContinueMenuBadges[] = _("Badges");
+#else
+static const u8 gText_ContinueMenuBadges[] = _("Seals");
+#endif
 
 #define MENU_LEFT 2
 #define MENU_TOP_WIN0 1

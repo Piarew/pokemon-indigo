@@ -323,6 +323,7 @@ RustboroCity_PokemonSchool_Text_StudentTalentLevelUnknown:
 	.string "are unknown. The potential's there.$"
 
 RustboroCity_PokemonSchool_Text_ScottStoneBadge:
+#if IS_FRLG
 	.string "Scott: Oh, what's that?\p"
 	.string "It's a Stone Badge, isn't it?\n"
 	.string "That's pretty impressive, I'd say.\p"
@@ -330,8 +331,18 @@ RustboroCity_PokemonSchool_Text_ScottStoneBadge:
 	.string "you in battle.\p"
 	.string "It's hard to tell what you're like as\n"
 	.string "a Trainer from a League Badge.$"
+#else
+	.string "Scott: Oh, what's that?\p"
+	.string "It's a Stone Seal, isn't it?\n"
+	.string "That's pretty impressive, I'd say.\p"
+	.string "But, you know, I would've loved to see\n"
+	.string "you in battle.\p"
+	.string "It's hard to tell what you're like as\n"
+	.string "a Trainer from a League Seal.$"
+#endif
 
 RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge:
+#if IS_FRLG
 	.string "Hello? Didn't we meet before?\n"
 	.string "I think back in Petalburg City.\p"
 	.string "Let me introduce myself.\n"
@@ -348,4 +359,22 @@ RustboroCity_PokemonSchool_Text_ScottMetAlreadyStoneBadge:
 	.string "you in battle.\p"
 	.string "It's hard to tell what you're like as\n"
 	.string "a Trainer from a League Badge.$"
+#else
+	.string "Hello? Didn't we meet before?\n"
+	.string "I think back in Petalburg City.\p"
+	.string "Let me introduce myself.\n"
+	.string "My name's Scott.\p"
+	.string "I've been traveling everywhere in\n"
+	.string "search of outstanding Trainers.\p"
+	.string "More specifically, I'm looking for\n"
+	.string "Pokémon battle experts.\p"
+	.string "Oh, what's that?\n"
+	.string "It's a Stone Seal, isn't it?\p"
+	.string "That's pretty impressive, I'd say, for\n"
+	.string "a starting Trainer like yourself.\p"
+	.string "But, you know, I would've loved to see\n"
+	.string "you in battle.\p"
+	.string "It's hard to tell what you're like as\n"
+	.string "a Trainer from a League Seal.$"
+#endif
 

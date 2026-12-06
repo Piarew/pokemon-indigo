@@ -346,22 +346,43 @@ MauvilleCity_Gym_Text_WattsonIntro:
 	.string "Mauville Gym, shall electrify you!$"
 
 MauvilleCity_Gym_Text_WattsonDefeat:
+#if IS_FRLG
 	.string "Wahahahah!\n"
 	.string "Fine, I lost!\p"
 	.string "You ended up giving me a thrill!\n"
 	.string "Take this Badge!$"
+#else
+	.string "Wahahahah!\n"
+	.string "Fine, I lost!\p"
+	.string "You ended up giving me a thrill!\n"
+	.string "Take this Seal!$"
+#endif
 
 MauvilleCity_Gym_Text_ReceivedDynamoBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Dynamo Badge\n"
 	.string "from Wattson.$"
+#else
+	.string "{PLAYER} received the Dynamo Seal\n"
+	.string "from Wattson.$"
+#endif
 
 MauvilleCity_Gym_Text_ExplainDynamoBadgeTakeThis:
+#if IS_FRLG
 	.string "With the Dynamo Badge, Pokémon can\n"
 	.string "use Rock Smash out of battle.\p"
 	.string "And, it will make your Pokémon a little\n"
 	.string "bit faster, too.\p"
 	.string "Hmm…\n"
 	.string "You should take this, too!$"
+#else
+	.string "With the Dynamo Seal, Pokémon can\n"
+	.string "use Rock Smash out of battle.\p"
+	.string "And, it will make your Pokémon a little\n"
+	.string "bit faster, too.\p"
+	.string "Hmm…\n"
+	.string "You should take this, too!$"
+#endif
 
 MauvilleCity_Gym_Text_ExplainShockWave:
 	.string "That TM34 there contains Shock Wave.\p"

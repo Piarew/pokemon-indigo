@@ -1024,16 +1024,30 @@ RustboroCity_Text_SneakyLookingManWentAroundCorner:
 	.string "looking guy went around the corner.$"
 
 RustboroCity_Text_HaveYouChallengedGym:
+#if IS_FRLG
 	.string "Have you taken the Pokémon Gym\n"
 	.string "challenge?\p"
 	.string "When you get that shiny Gym Badge\n"
 	.string "in hand, I guess Trainers begin to\p"
 	.string "realize what is required of them.$"
+#else
+	.string "Have you taken the Pokémon Gym\n"
+	.string "challenge?\p"
+	.string "When you get that shiny Gym Seal\n"
+	.string "in hand, I guess Trainers begin to\p"
+	.string "realize what is required of them.$"
+#endif
 
 RustboroCity_Text_HeyThatsRustborosGymBadge:
+#if IS_FRLG
 	.string "Hey, that's Rustboro's Gym Badge!\p"
 	.string "Out of all the Pokémon Gym Badges,\n"
 	.string "Rustboro's is the coolest, I'd say.$"
+#else
+	.string "Hey, that's Rustboro's Gym Seal!\p"
+	.string "Out of all the Pokémon Gym Seals,\n"
+	.string "Rustboro's is the coolest, I'd say.$"
+#endif
 
 RustboroCity_Text_YoureNewAroundHere:
 	.string "Oh? Who might you be?\n"
@@ -1082,10 +1096,17 @@ RustboroCity_Text_PokemonChangeShape:
 	.string "If one did that, I would be shocked!$"
 
 RustboroCity_Text_TradePokemonGrowFast:
+#if IS_FRLG
 	.string "A Pokémon you get in a trade from\n"
 	.string "someone grows fast.\p"
 	.string "But if you don't have certain Gym\n"
 	.string "Badges, it may not obey you…$"
+#else
+	.string "A Pokémon you get in a trade from\n"
+	.string "someone grows fast.\p"
+	.string "But if you don't have certain Gym\n"
+	.string "Seals, it may not obey you…$"
+#endif
 
 RustboroCity_Text_OutOfTheWay:
 	.string "Get out!\n"

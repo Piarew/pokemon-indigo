@@ -1975,10 +1975,17 @@ PalletTown_ProfessorOaksLab_Text_OakComeSeeMeSometime::
 	.string "Pokédex is coming along.$"
 
 PalletTown_ProfessorOaksLab_Text_OakGiveExpShare::
+#if IS_FRLG
 	.string "Oak: {PLAYER}!\n"
 	.string "I heard you earned a Gym Badge.\p"
 	.string "Here, take this Exp. Share.\n"
 	.string "It's a device I developed.$"
+#else
+	.string "Oak: {PLAYER}!\n"
+	.string "I heard you earned a Gym Seal.\p"
+	.string "Here, take this Exp. Share.\n"
+	.string "It's a device I developed.$"
+#endif
 
 PalletTown_ProfessorOaksLab_Text_ReceivedExpShare::
 	.string "{PLAYER} received the Exp. Share\n"

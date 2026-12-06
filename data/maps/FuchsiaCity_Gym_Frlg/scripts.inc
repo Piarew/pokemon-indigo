@@ -106,10 +106,17 @@ FuchsiaCity_Gym_Text_KogaIntro::
 	.string "Poison-type Pokémon!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 FuchsiaCity_Gym_Text_KogaDefeat::
+#if IS_FRLG
 	.string "Humph!\n"
 	.string "You have proven your worth!\p"
 	.string "Here!\n"
 	.string "Take the Soulbadge!$"
+#else
+	.string "Humph!\n"
+	.string "You have proven your worth!\p"
+	.string "Here!\n"
+	.string "Take the Soulseal!$"
+#endif
 
 FuchsiaCity_Gym_Text_KogaPostBattle::
 	.string "When afflicted by Toxic, a Pokémon\n"
@@ -119,12 +126,21 @@ FuchsiaCity_Gym_Text_KogaPostBattle::
 	.string "It will surely terrorize foes!$"
 
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
+#if IS_FRLG
 	.string "Now that you have the Soulbadge,\n"
 	.string "the Defense of your Pokémon rises.\p"
 	.string "It also lets you Surf outside of\n"
 	.string "battle.\p"
 	.string "Ah!\n"
 	.string "Take this, too!$"
+#else
+	.string "Now that you have the Soulseal,\n"
+	.string "the Defense of your Pokémon rises.\p"
+	.string "It also lets you Surf outside of\n"
+	.string "battle.\p"
+	.string "Ah!\n"
+	.string "Take this, too!$"
+#endif
 
 FuchsiaCity_Gym_Text_ReceivedTM06FromKoga::
 	.string "{PLAYER} received TM06\n"

@@ -274,6 +274,7 @@ LavaridgeTown_EventScript_HerbShopSign::
 	end
 
 LavaridgeTown_Text_MayNiceBadgesTakeThis:
+#if IS_FRLG
 	.string "May: {PLAYER}{KUN}! Long time no see!\p"
 	.string "Oh? While I visited the hot springs,\n"
 	.string "you got the Lavaridge Gym Badge.\p"
@@ -282,6 +283,16 @@ LavaridgeTown_Text_MayNiceBadgesTakeThis:
 	.string "No, I believe you raised some.\p"
 	.string "I guess it would be okay for you to\n"
 	.string "have this.$"
+#else
+	.string "May: {PLAYER}{KUN}! Long time no see!\p"
+	.string "Oh? While I visited the hot springs,\n"
+	.string "you got the Lavaridge Gym Seal.\p"
+	.string "You must have collected\n"
+	.string "good Pokémon…\p"
+	.string "No, I believe you raised some.\p"
+	.string "I guess it would be okay for you to\n"
+	.string "have this.$"
+#endif
 
 LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "May: With those Go-Goggles, you'll\n"
@@ -296,12 +307,21 @@ LavaridgeTown_Text_MayExplainGoGogglesChallengeDad:
 	.string "See you again!$"
 
 LavaridgeTown_Text_BrendanNiceBadgesTakeThis:
+#if IS_FRLG
 	.string "Brendan: {PLAYER}, hey, it's been a while.\n"
 	.string "How's it going?\p"
 	.string "Hmm…\n"
 	.string "That's a decent collection of Badges.\p"
 	.string "All right, then.\n"
 	.string "You may as well have this.$"
+#else
+	.string "Brendan: {PLAYER}, hey, it's been a while.\n"
+	.string "How's it going?\p"
+	.string "Hmm…\n"
+	.string "That's a decent collection of Seals.\p"
+	.string "All right, then.\n"
+	.string "You may as well have this.$"
+#endif
 
 LavaridgeTown_Text_BrendanExplainGoGogglesChallengeDad:
 	.string "Brendan: Keep those with you if you're\n"

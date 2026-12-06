@@ -1211,6 +1211,7 @@ PetalburgCity_Gym_Text_WallyThankYouBye:
 	.string "Bye, {PLAYER}!$"
 
 PetalburgCity_Gym_Text_DadGoCollectBadges:
+#if IS_FRLG
 	.string "Dad: Now…\p"
 	.string "{PLAYER}, if you want to become a\n"
 	.string "strong Trainer, here's my advice.\p"
@@ -1226,8 +1227,26 @@ PetalburgCity_Gym_Text_DadGoCollectBadges:
 	.string "We'll battle one day, {PLAYER}.\p"
 	.string "But that's only after you become\n"
 	.string "stronger.$"
+#else
+	.string "Dad: Now…\p"
+	.string "{PLAYER}, if you want to become a\n"
+	.string "strong Trainer, here's my advice.\p"
+	.string "Head for Rustboro City beyond this\n"
+	.string "town.\p"
+	.string "There, you should challenge\n"
+	.string "the Gym Leader, Roxanne.\p"
+	.string "After her, go on to other Pokémon\n"
+	.string "Gyms and defeat their Leaders.\p"
+	.string "Collect Seals from them,\n"
+	.string "understood?\p"
+	.string "Of course, I'm a Gym Leader, too.\n"
+	.string "We'll battle one day, {PLAYER}.\p"
+	.string "But that's only after you become\n"
+	.string "stronger.$"
+#endif
 
 PetalburgCity_Gym_Text_NormanGoToRustboro:
+#if IS_FRLG
 	.string "Dad: Hm? Aren't you going to the\n"
 	.string "Pokémon Gym in Rustboro City?\p"
 	.string "There's no challenge for me to\n"
@@ -1236,6 +1255,16 @@ PetalburgCity_Gym_Text_NormanGoToRustboro:
 	.string "when you become a lot stronger.\p"
 	.string "I'll battle you, {PLAYER}, when you\n"
 	.string "can show me four Gym Badges, okay?$"
+#else
+	.string "Dad: Hm? Aren't you going to the\n"
+	.string "Pokémon Gym in Rustboro City?\p"
+	.string "There's no challenge for me to\n"
+	.string "battle a greenhorn Trainer.\p"
+	.string "{PLAYER}, I want you to challenge me\n"
+	.string "when you become a lot stronger.\p"
+	.string "I'll battle you, {PLAYER}, when you\n"
+	.string "can show me four Gym Seals, okay?$"
+#endif
 
 PetalburgCity_Gym_Text_NormanGoToDewford:
 	.string "Dad: I see… So, you've beaten\n"
@@ -1247,12 +1276,20 @@ PetalburgCity_Gym_Text_NormanGoToDewford:
 	.string "You should go challenge him.$"
 
 PetalburgCity_Gym_Text_YouHaveGottenStronger:
+#if IS_FRLG
 	.string "Dad: Hm… {PLAYER}, you have gotten\n"
 	.string "stronger.\p"
 	.string "I can tell by the number of Badges\n"
 	.string "that you've earned.$"
+#else
+	.string "Dad: Hm… {PLAYER}, you have gotten\n"
+	.string "stronger.\p"
+	.string "I can tell by the number of Seals\n"
+	.string "that you've earned.$"
+#endif
 
 PetalburgCity_Gym_Text_NormanIntro:
+#if IS_FRLG
 	.string "Dad: Hm…\n"
 	.string "So, you did get four Gym Badges.\p"
 	.string "Fine, as I promised, we will have\n"
@@ -1265,6 +1302,20 @@ PetalburgCity_Gym_Text_NormanIntro:
 	.string "a Gym Leader to win.\p"
 	.string "{PLAYER}, you'd better give it your\n"
 	.string "best shot, too!$"
+#else
+	.string "Dad: Hm…\n"
+	.string "So, you did get four Gym Seals.\p"
+	.string "Fine, as I promised, we will have\n"
+	.string "a Pokémon battle.\p"
+	.string "{PLAYER}…\p"
+	.string "I'm so happy that I can have\n"
+	.string "a real battle with my own child.\p"
+	.string "But, a battle is a battle!\p"
+	.string "I will do everything in my power as\n"
+	.string "a Gym Leader to win.\p"
+	.string "{PLAYER}, you'd better give it your\n"
+	.string "best shot, too!$"
+#endif
 
 PetalburgCity_Gym_Text_NormanDefeat:
 	.string "…\p"
@@ -1275,16 +1326,30 @@ PetalburgCity_Gym_Text_NormanDefeat:
 	.string "Here, take this.$"
 
 PetalburgCity_Gym_Text_ReceivedBalanceBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Balance Badge\n"
 	.string "from Dad!$"
+#else
+	.string "{PLAYER} received the Balance Seal\n"
+	.string "from Dad!$"
+#endif
 
 PetalburgCity_Gym_Text_ExplainBalanceBadgeTakeThis:
+#if IS_FRLG
 	.string "Dad: With that Badge, the Defense\n"
 	.string "of all your Pokémon will increase.\p"
 	.string "Pokémon that know the HM move Surf\n"
 	.string "will be able to travel over water.\p"
 	.string "This is my gift to you. {PLAYER}, I'm\n"
 	.string "sure you can use it correctly.$"
+#else
+	.string "Dad: With that Seal, the Defense\n"
+	.string "of all your Pokémon will increase.\p"
+	.string "Pokémon that know the HM move Surf\n"
+	.string "will be able to travel over water.\p"
+	.string "This is my gift to you. {PLAYER}, I'm\n"
+	.string "sure you can use it correctly.$"
+#endif
 
 PetalburgCity_Gym_Text_ExplainFacade:
 	.string "Dad: TM42 contains Facade.\p"

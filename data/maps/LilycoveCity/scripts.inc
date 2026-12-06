@@ -449,6 +449,7 @@ LilycoveCity_Text_MayGoingBackToLittleroot:
 	.string "I'm going home to show my dad.$"
 
 LilycoveCity_Text_MayYouGoingToCollectBadges:
+#if IS_FRLG
 	.string "{PLAYER}{KUN}, what are you going to do?\p"
 	.string "Collect all the Gym Badges and take\n"
 	.string "the Pokémon League challenge?\p"
@@ -456,6 +457,15 @@ LilycoveCity_Text_MayYouGoingToCollectBadges:
 	.string "{PLAYER}{KUN}, I'm going to work on my\p"
 	.string "Pokédex. I'll complete it before you!\p"
 	.string "See you!$"
+#else
+	.string "{PLAYER}{KUN}, what are you going to do?\p"
+	.string "Collect all the Gym Seals and take\n"
+	.string "the Pokémon League challenge?\p"
+	.string "Well, while you're collecting Seals,\n"
+	.string "{PLAYER}{KUN}, I'm going to work on my\p"
+	.string "Pokédex. I'll complete it before you!\p"
+	.string "See you!$"
+#endif
 
 LilycoveCity_Text_MayYouGoingToPokemonLeague:
 	.string "{PLAYER}{KUN}, what are you going to do?\p"
@@ -511,11 +521,19 @@ LilycoveCity_Text_BrendanGoingBackToLittleroot:
 	.string "decently, so I should go show him.$"
 
 LilycoveCity_Text_BrendanYouGoingToCollectBadges:
+#if IS_FRLG
 	.string "{PLAYER}, what are you going to do?\p"
 	.string "Collect all the Gym Badges and take\n"
 	.string "the Pokémon League challenge?\p"
 	.string "Maybe I'll do that, too…\p"
 	.string "Well, anyway, hang in there!$"
+#else
+	.string "{PLAYER}, what are you going to do?\p"
+	.string "Collect all the Gym Seals and take\n"
+	.string "the Pokémon League challenge?\p"
+	.string "Maybe I'll do that, too…\p"
+	.string "Well, anyway, hang in there!$"
+#endif
 
 LilycoveCity_Text_BrendanYouGoingToPokemonLeague:
 	.string "{PLAYER}, what are you going to do?\p"

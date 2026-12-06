@@ -270,8 +270,13 @@ Route13_Text_SusieRematchIntro::
 	.string "while I'm a kid!$"
 
 Route13_Text_ValerieRematchIntro::
+#if IS_FRLG
 	.string "Wow!\n"
 	.string "You got more cool Badges!$"
+#else
+	.string "Wow!\n"
+	.string "You got more cool Seals!$"
+#endif
 
 Route13_Text_GwenRematchIntro::
 	.string "My cutely grown Pokémon wish to\n"

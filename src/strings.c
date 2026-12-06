@@ -26,7 +26,11 @@ const u8 gText_Pokemon[POKEMON_NAME_LENGTH + 1] = _("Pokémon");
 const u8 gText_Player[] = _("Player"); // Unused
 const u8 gText_Pokedex[] = _("Pokédex"); // Unused
 const u8 gText_Time[] = _("Time");
+#if IS_FRLG
 const u8 gText_Badges[] = _("Badges"); // Unused
+#else
+const u8 gText_Badges[] = _("Seals"); // Unused
+#endif
 const u8 gText_AButton[] = _("A Button"); // Unused
 const u8 gText_BButton[] = _("B Button"); // Unused
 const u8 gText_RButton[] = _("R Button"); // Unused
@@ -191,7 +195,11 @@ const u8 gText_PkmnAlreadySelected[] = _("{STR_VAR_1} has already been\nselected
 const u8 gText_PkmnHasNoEnergy[] = _("{STR_VAR_1} has no energy\nleft to battle!{PAUSE_UNTIL_PRESS}");
 const u8 gText_CantSwitchWithAlly[] = _("You can't switch {STR_VAR_1}'s\nPokémon with one of yours!{PAUSE_UNTIL_PRESS}");
 const u8 gText_EggCantBattle[] = _("An Egg can't battle!{PAUSE_UNTIL_PRESS}");
+#if IS_FRLG
 const u8 gText_CantUseUntilNewBadge[] = _("This can't be used until a new\nBadge is obtained.{PAUSE_UNTIL_PRESS}");
+#else
+const u8 gText_CantUseUntilNewBadge[] = _("This can't be used until a new\nSeal is obtained.{PAUSE_UNTIL_PRESS}");
+#endif
 const u8 gText_NoMoreThanVar1Pkmn[] = _("No more than {STR_VAR_1} Pokémon\nmay enter.{PAUSE_UNTIL_PRESS}");
 const u8 gText_SendMailToPC[] = _("Send the removed Mail to\nyour PC?");
 const u8 gText_MailSentToPC[] = _("The Mail was sent to your PC.{PAUSE_UNTIL_PRESS}");
@@ -955,7 +963,11 @@ const u8 gText_4Spaces[] = _("    "); // Unused
 const u8 gText_SamePkmnInPartyAlready[] = _("Same {PKMN} in party already.");
 const u8 gText_DecimalPoint[] = _(".");
 const u8 gText_SavingPlayer[] = _("Player");
+#if IS_FRLG
 const u8 gText_SavingBadges[] = _("Badges");
+#else
+const u8 gText_SavingBadges[] = _("Seals");
+#endif
 const u8 gText_SavingPokedex[] = _("Pokédex");
 const u8 gText_SavingTime[] = _("Time");
 const u8 gText_WirelessCommStatus[] = _("Wireless Communication Status");
@@ -1111,6 +1123,7 @@ const u8 gText_InfiniteRepelOff[] = _("The Infinite Repel has been turned off.{P
 const u8 gText_PartyFullyRestored[] = _("Your Pokémon were fully restored.{PAUSE_UNTIL_PRESS}");
 const u8 gText_PartyGrewToLevelCap[] = _("Your party grew to the level cap!{PAUSE_UNTIL_PRESS}");
 ALIGNED(4) const u8 gText_Ghost[] = _("Ghost");
+#if IS_FRLG
 const u8 gText_Boulderbadge[] = _("Boulderbadge");
 const u8 gText_Cascadebadge[] = _("Cascadebadge");
 const u8 gText_Thunderbadge[] = _("Thunderbadge");
@@ -1119,5 +1132,15 @@ const u8 gText_Soulbadge[] = _("Soulbadge");
 const u8 gText_Marshbadge[] = _("Marshbadge");
 const u8 gText_Volcanobadge[] = _("Volcanobadge");
 const u8 gText_Earthbadge[] = _("Earthbadge");
+#else
+const u8 gText_Boulderbadge[] = _("Boulderseal");
+const u8 gText_Cascadebadge[] = _("Cascadeseal");
+const u8 gText_Thunderbadge[] = _("Thunderseal");
+const u8 gText_Rainbowbadge[] = _("Rainbowseal");
+const u8 gText_Soulbadge[] = _("Soulseal");
+const u8 gText_Marshbadge[] = _("Marshseal");
+const u8 gText_Volcanobadge[] = _("Volcanoseal");
+const u8 gText_Earthbadge[] = _("Earthseal");
+#endif
 const u8 gText_OakImportantToGetToKnowPokemonThroughly[] = _("Oak: It's important to get to know\nyour Pokémon thoroughly.\p");
 const u8 gText_OakThisIsListOfPokemon[] = _("This is a list of your Pokémon,\n{PLAYER}.\pOpen this to check the skills\nand moves of your Pokémon.\pYou also choose Pokémon here if\nyou want to use an item on one.{PAUSE_UNTIL_PRESS}");

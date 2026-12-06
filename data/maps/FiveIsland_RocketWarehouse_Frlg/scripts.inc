@@ -256,12 +256,21 @@ FiveIsland_RocketWarehouse_Text_Admin2Intro::
 	.string "an angry adult can be!$"
 
 FiveIsland_RocketWarehouse_Text_Admin2Defeat::
+#if IS_FRLG
 	.string "Urgh…\n"
 	.string "You were too strong…\p"
 	.string "…\n"
 	.string "Th-that's Giovanni's Badge!\p"
 	.string "So it's true?\n"
 	.string "Team Rocket really has disbanded?$"
+#else
+	.string "Urgh…\n"
+	.string "You were too strong…\p"
+	.string "…\n"
+	.string "Th-that's Giovanni's Seal!\p"
+	.string "So it's true?\n"
+	.string "Team Rocket really has disbanded?$"
+#endif
 
 FiveIsland_RocketWarehouse_Text_Admin2PostBattle::
 	.string "We will abandon this Warehouse…\p"

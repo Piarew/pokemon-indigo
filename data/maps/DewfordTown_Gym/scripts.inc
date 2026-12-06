@@ -376,8 +376,13 @@ DewfordTown_Gym_Text_CristianDefeat:
 	.string "Vastly overpowered!$"
 
 DewfordTown_Gym_Text_CristianPostBattle:
+#if IS_FRLG
 	.string "You win!\n"
 	.string "Go after that Badge!$"
+#else
+	.string "You win!\n"
+	.string "Go after that Seal!$"
+#endif
 
 DewfordTown_Gym_Text_BrawlyIntro:
 	.string "I'm Brawly!\n"
@@ -389,17 +394,31 @@ DewfordTown_Gym_Text_BrawlyIntro:
 	.string "Let me see what you're made of!$"
 
 DewfordTown_Gym_Text_BrawlyDefeat:
+#if IS_FRLG
 	.string "Whoah, wow! You made a much bigger\n"
 	.string "splash than I expected!\p"
 	.string "You swamped me!\p"
 	.string "Okay, you've got me.\n"
 	.string "Take this Gym Badge!$"
+#else
+	.string "Whoah, wow! You made a much bigger\n"
+	.string "splash than I expected!\p"
+	.string "You swamped me!\p"
+	.string "Okay, you've got me.\n"
+	.string "Take this Gym Seal!$"
+#endif
 
 DewfordTown_Gym_Text_ReceivedKnuckleBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Knuckle Badge\n"
 	.string "from Brawly.$"
+#else
+	.string "{PLAYER} received the Knuckle Seal\n"
+	.string "from Brawly.$"
+#endif
 
 DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
+#if IS_FRLG
 	.string "The Knuckle Badge makes all Pokémon\n"
 	.string "up to Level 30, even those you get in\p"
 	.string "trades, obey without question.\p"
@@ -407,6 +426,15 @@ DewfordTown_Gym_Text_KnuckleBadgeInfoTakeThis:
 	.string "Flash outside of battle.\p"
 	.string "If you'd like, use this Technical\n"
 	.string "Machine, too.$"
+#else
+	.string "The Knuckle Seal makes all Pokémon\n"
+	.string "up to Level 30, even those you get in\p"
+	.string "trades, obey without question.\p"
+	.string "And, you'll be able to use the HM move\n"
+	.string "Flash outside of battle.\p"
+	.string "If you'd like, use this Technical\n"
+	.string "Machine, too.$"
+#endif
 
 DewfordTown_Gym_Text_ExplainBulkUp:
 	.string "That TM08 contains Bulk Up.\p"

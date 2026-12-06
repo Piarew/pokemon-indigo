@@ -120,16 +120,30 @@ EverGrandeCity_PokemonLeague_1F_Movement_RightGuardOutOfWay:
 	step_end
 
 EverGrandeCity_PokemonLeague_1F_Text_MustHaveAllGymBadges:
+#if IS_FRLG
 	.string "Beyond this point, only those Trainers\n"
 	.string "who have collected all the Gym Badges\p"
 	.string "are permitted to enter.\p"
 	.string "Trainer, let us confirm that you have\n"
 	.string "all the Gym Badges.$"
+#else
+	.string "Beyond this point, only those Trainers\n"
+	.string "who have collected all the Gym Seals\p"
+	.string "are permitted to enter.\p"
+	.string "Trainer, let us confirm that you have\n"
+	.string "all the Gym Seals.$"
+#endif
 
 EverGrandeCity_PokemonLeague_1F_Text_HaventObtainedAllBadges:
+#if IS_FRLG
 	.string "You haven't obtained all the Badges.\p"
 	.string "If you're bound for the Pokémon\n"
 	.string "League, you must return with them.$"
+#else
+	.string "You haven't obtained all the Seals.\p"
+	.string "If you're bound for the Pokémon\n"
+	.string "League, you must return with them.$"
+#endif
 
 EverGrandeCity_PokemonLeague_1F_Text_GoForth:
 	.string "Trainer! Believe in yourself and your\n"

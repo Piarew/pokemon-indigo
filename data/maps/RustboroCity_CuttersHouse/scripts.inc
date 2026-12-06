@@ -34,6 +34,7 @@ RustboroCity_CuttersHouse_Text_YouCanPutThisHMToGoodUse:
 	.string "Go on, take it!$"
 
 RustboroCity_CuttersHouse_Text_ExplainCut:
+#if IS_FRLG
 	.string "That Hidden Machine, or HM for\n"
 	.string "short, is Cut.\p"
 	.string "An HM move is one that can be used\n"
@@ -43,6 +44,17 @@ RustboroCity_CuttersHouse_Text_ExplainCut:
 	.string "has earned the Stone Badge.\p"
 	.string "And, unlike a TM, an HM can be used\n"
 	.string "more than once.$"
+#else
+	.string "That Hidden Machine, or HM for\n"
+	.string "short, is Cut.\p"
+	.string "An HM move is one that can be used\n"
+	.string "by Pokémon outside of battle.\p"
+	.string "Any Pokémon that's learned Cut can\n"
+	.string "chop down thin trees if the Trainer\p"
+	.string "has earned the Stone Seal.\p"
+	.string "And, unlike a TM, an HM can be used\n"
+	.string "more than once.$"
+#endif
 
 RustboroCity_CuttersHouse_Text_DadHelpedClearLandOfTrees:
 	.string "When they were expanding the city of\n"

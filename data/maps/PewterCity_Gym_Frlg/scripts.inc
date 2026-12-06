@@ -100,6 +100,7 @@ PewterCity_Gym_Text_BrockIntro::
 	.string "Show me your best!{PLAY_BGM}{MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 PewterCity_Gym_Text_BrockDefeat::
+#if IS_FRLG
 	.string "I took you for granted, and so\n"
 	.string "I lost.\p"
 	.string "As proof of your victory, I confer\n"
@@ -113,6 +114,21 @@ PewterCity_Gym_Text_BrockDefeat::
 	.string "move Flash outside of battle.\p"
 	.string "Of course, a Pokémon must know the\n"
 	.string "move Flash to use it.$"
+#else
+	.string "I took you for granted, and so\n"
+	.string "I lost.\p"
+	.string "As proof of your victory, I confer\n"
+	.string "on you this…the official Pokémon\p"
+	.string "League Boulderseal.\p"
+	.string "{FONT_NORMAL}{PLAYER} received the Boulderseal\n"
+	.string "from Brock!{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}\p"
+	.string "{FONT_MALE}Just having the Boulderseal makes\n"
+	.string "your Pokémon more powerful.\p"
+	.string "It also enables the use of the\n"
+	.string "move Flash outside of battle.\p"
+	.string "Of course, a Pokémon must know the\n"
+	.string "move Flash to use it.$"
+#endif
 
 PewterCity_Gym_Text_TakeThisWithYou::
 	.string "Wait!\n"

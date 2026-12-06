@@ -69,17 +69,29 @@ VictoryRoad_B2F_Text_CarolinePostBattle:
 	.string "Beware of fatigue!$"
 
 VictoryRoad_B2F_Text_JulieIntro:
+#if IS_FRLG
 	.string "You shouldn't get complacent just\n"
 	.string "because you have a lot of Gym Badges.\p"
 	.string "There's always going to be someone\n"
 	.string "who's better than you!$"
+#else
+	.string "You shouldn't get complacent just\n"
+	.string "because you have a lot of Gym Seals.\p"
+	.string "There's always going to be someone\n"
+	.string "who's better than you!$"
+#endif
 
 VictoryRoad_B2F_Text_JulieDefeat:
 	.string "You're better than me!$"
 
 VictoryRoad_B2F_Text_JuliePostBattle:
+#if IS_FRLG
 	.string "Gaze on your collected Badges and\n"
 	.string "remember the Trainers you've faced.$"
+#else
+	.string "Gaze on your collected Seals and\n"
+	.string "remember the Trainers you've faced.$"
+#endif
 
 VictoryRoad_B2F_Text_FelixIntro:
 	.string "I've come this far, but the tension's\n"

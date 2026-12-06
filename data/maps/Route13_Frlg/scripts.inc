@@ -37,15 +37,25 @@ Route13_Text_SusiePostBattle::
 	.string "I'll train hard, just watch.$"
 
 Route13_Text_ValerieIntro::
+#if IS_FRLG
 	.string "Wow!\n"
 	.string "Your Badges are too cool!$"
+#else
+	.string "Wow!\n"
+	.string "Your Seals are too cool!$"
+#endif
 
 Route13_Text_ValerieDefeat::
 	.string "Not enough!$"
 
 Route13_Text_ValeriePostBattle::
+#if IS_FRLG
 	.string "You got those Badges from Gym\n"
 	.string "Leaders. I know!$"
+#else
+	.string "You got those Seals from Gym\n"
+	.string "Leaders. I know!$"
+#endif
 
 Route13_Text_GwenIntro::
 	.string "My cute Pokémon wish to make your\n"

@@ -495,6 +495,7 @@ Route119_Text_MayPresentForYou:
 	.string "And, here! I have a present for you.$"
 
 Route119_Text_MayExplainFly:
+#if IS_FRLG
 	.string "May: Use Fly, and your Pokémon will\n"
 	.string "instantly carry you to any town you've\p"
 	.string "already visited.\p"
@@ -506,6 +507,19 @@ Route119_Text_MayExplainFly:
 	.string "I bet your mom's worried about you,\n"
 	.string "{PLAYER}{KUN}.\p"
 	.string "Well, let's meet again somewhere!$"
+#else
+	.string "May: Use Fly, and your Pokémon will\n"
+	.string "instantly carry you to any town you've\p"
+	.string "already visited.\p"
+	.string "But, to use Fly, you have to get\n"
+	.string "the Gym Seal from Fortree City.\p"
+	.string "That's important, so don't forget.\p"
+	.string "You should Fly home and visit\n"
+	.string "Littleroot for a change.\p"
+	.string "I bet your mom's worried about you,\n"
+	.string "{PLAYER}{KUN}.\p"
+	.string "Well, let's meet again somewhere!$"
+#endif
 
 Route119_Text_BrendanIntro:
 	.string "Brendan: {PLAYER}! So this is where\n"
@@ -526,12 +540,21 @@ Route119_Text_BrendanIllGiveYouThis:
 	.string "Try it out.$"
 
 Route119_Text_BrendanExplainFly:
+#if IS_FRLG
 	.string "Brendan: Use Fly, and your Pokémon\n"
 	.string "instantly carries you to any town\p"
 	.string "you've already visited.\p"
 	.string "But you need the Fortree Gym Badge \n"
 	.string "to do that.\p"
 	.string "Anyway, I have to move along.$"
+#else
+	.string "Brendan: Use Fly, and your Pokémon\n"
+	.string "instantly carries you to any town\p"
+	.string "you've already visited.\p"
+	.string "But you need the Fortree Gym Seal \n"
+	.string "to do that.\p"
+	.string "Anyway, I have to move along.$"
+#endif
 
 Route119_Text_ScottWayToGoBeSeeingYou:
 	.string "Scott: Hahahah!\n"

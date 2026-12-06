@@ -30,10 +30,19 @@ GraniteCave_1F_Text_GetsDarkAheadHereYouGo:
 	.string "Here you go, I'll pass this on to you.$"
 
 GraniteCave_1F_Text_ExplainFlash:
+#if IS_FRLG
 	.string "Teach that hidden move Flash to\n"
 	.string "a Pokémon and use it.\p"
 	.string "It lights up even the inky darkness\n"
 	.string "of caves.\p"
 	.string "But, to use it, you need the Gym Badge\n"
 	.string "from Dewford's Pokémon Gym.$"
+#else
+	.string "Teach that hidden move Flash to\n"
+	.string "a Pokémon and use it.\p"
+	.string "It lights up even the inky darkness\n"
+	.string "of caves.\p"
+	.string "But, to use it, you need the Gym Seal\n"
+	.string "from Dewford's Pokémon Gym.$"
+#endif
 

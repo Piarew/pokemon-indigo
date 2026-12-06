@@ -2687,6 +2687,7 @@ MatchCall_Text_Scott5::
 	.string "And I don't raise Pokémon…$"
 
 MatchCall_Text_Scott6::
+#if IS_FRLG
 	.string "Scott: Hi, hi, {PLAYER}{KUN}!\p"
 	.string "You know that you can challenge\n"
 	.string "the Pokémon League when you've\p"
@@ -2702,6 +2703,23 @@ MatchCall_Text_Scott6::
 	.string "When you've won your way through\n"
 	.string "the Pokémon League into the Hall\p"
 	.string "Of Fame!$"
+#else
+	.string "Scott: Hi, hi, {PLAYER}{KUN}!\p"
+	.string "You know that you can challenge\n"
+	.string "the Pokémon League when you've\p"
+	.string "collected all the Gym Seals?\p"
+	.string "With your talent, becoming the\n"
+	.string "Champion isn't a pipe dream.\p"
+	.string "But did you know?\n"
+	.string "There's somewhere even better.\p"
+	.string "But, that's all I'm willing to say\n"
+	.string "for the time being.\p"
+	.string "It's something you can look\n"
+	.string "forward to.\p"
+	.string "When you've won your way through\n"
+	.string "the Pokémon League into the Hall\p"
+	.string "Of Fame!$"
+#endif
 
 MatchCall_Text_Scott7::
 	.string "… … … … … …\n"
@@ -2726,12 +2744,21 @@ MatchCall_Text_Norman2::
 	.string "This feeling is hard to explain.$"
 
 MatchCall_Text_Norman3::
+#if IS_FRLG
 	.string "Dad: I see…\n"
 	.string "You've collected four Gym Badges…\p"
 	.string "There's no avoiding it now.\n"
 	.string "We will battle like I promised.\p"
 	.string "Come anytime.\n"
 	.string "We'll all be waiting for you!$"
+#else
+	.string "Dad: I see…\n"
+	.string "You've collected four Gym Seals…\p"
+	.string "There's no avoiding it now.\n"
+	.string "We will battle like I promised.\p"
+	.string "Come anytime.\n"
+	.string "We'll all be waiting for you!$"
+#endif
 
 MatchCall_Text_Norman4::
 	.string "Dad: {PLAYER}! You'd better go visit\n"

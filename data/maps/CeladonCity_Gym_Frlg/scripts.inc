@@ -103,11 +103,19 @@ CeladonCity_Gym_Text_ErikaIntro::
 	.string "Very well, but I shall not lose.{PLAY_BGM MUS_RG_ENCOUNTER_GYM_LEADER}$"
 
 CeladonCity_Gym_Text_ErikaDefeat::
+#if IS_FRLG
 	.string "Oh!\n"
 	.string "I concede defeat.\p"
 	.string "You are remarkably strong.\p"
 	.string "I must confer on you the\n"
 	.string "Rainbowbadge.$"
+#else
+	.string "Oh!\n"
+	.string "I concede defeat.\p"
+	.string "You are remarkably strong.\p"
+	.string "I must confer on you the\n"
+	.string "Rainbowseal.$"
+#endif
 
 CeladonCity_Gym_Text_ErikaPostBattle::
 	.string "You are cataloging Pokémon?\n"
@@ -116,11 +124,19 @@ CeladonCity_Gym_Text_ErikaPostBattle::
 	.string "they were unattractive.$"
 
 CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis::
+#if IS_FRLG
 	.string "The Rainbowbadge will make\n"
 	.string "Pokémon up to Lv. 50 obey.\p"
 	.string "It also allows Pokémon to use\n"
 	.string "Strength in and out of battle.\p"
 	.string "Please also take this with you.$"
+#else
+	.string "The Rainbowseal will make\n"
+	.string "Pokémon up to Lv. 50 obey.\p"
+	.string "It also allows Pokémon to use\n"
+	.string "Strength in and out of battle.\p"
+	.string "Please also take this with you.$"
+#endif
 
 CeladonCity_Gym_Text_ReceivedTM19FromErika::
 	.string "{PLAYER} received TM19\n"

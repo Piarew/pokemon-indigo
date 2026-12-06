@@ -1682,6 +1682,7 @@ SootopolisCity_Text_ThankYouForHelpAcceptThis:
 	.string "Please accept it.$"
 
 SootopolisCity_Text_ExplainWaterfallGoToGym:
+#if IS_FRLG
 	.string "That Hidden Machine contains\n"
 	.string "Waterfall.\p"
 	.string "If you have the Rain Badge, a Pokémon\n"
@@ -1693,6 +1694,19 @@ SootopolisCity_Text_ExplainWaterfallGoToGym:
 	.string "the Sootopolis Gym Leader.\p"
 	.string "When you're all set to go, step through\n"
 	.string "that door.$"
+#else
+	.string "That Hidden Machine contains\n"
+	.string "Waterfall.\p"
+	.string "If you have the Rain Seal, a Pokémon\n"
+	.string "that has learned that HM move can\p"
+	.string "force its way up waterfalls.\p"
+	.string "And where does one get the Rain Seal?\n"
+	.string "You know, don't you?\p"
+	.string "That's right! You have to beat\n"
+	.string "the Sootopolis Gym Leader.\p"
+	.string "When you're all set to go, step through\n"
+	.string "that door.$"
+#endif
 
 SootopolisCity_Text_DazzledByMentor:
 	.string "Wallace: I'm sure that you will be\n"

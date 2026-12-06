@@ -571,15 +571,28 @@ MossdeepCity_Gym_Text_TateAndLizaDefeat:
 	.string "Liza: So, in recognition, take this.$"
 
 MossdeepCity_Gym_Text_ReceivedMindBadge:
+#if IS_FRLG
 	.string "{PLAYER} received the Mind Badge\n"
 	.string "from Tate and Liza.$"
+#else
+	.string "{PLAYER} received the Mind Seal\n"
+	.string "from Tate and Liza.$"
+#endif
 
 MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
+#if IS_FRLG
 	.string "Tate: The Mind Badge enhances the\n"
 	.string "Sp. ATK and Sp. DEF of Pokémon.\p"
 	.string "Liza: It also lets you use the HM move\n"
 	.string "Dive outside of battle.\p"
 	.string "Tate: You should also take this, too.$"
+#else
+	.string "Tate: The Mind Seal enhances the\n"
+	.string "Sp. ATK and Sp. DEF of Pokémon.\p"
+	.string "Liza: It also lets you use the HM move\n"
+	.string "Dive outside of battle.\p"
+	.string "Tate: You should also take this, too.$"
+#endif
 
 MossdeepCity_Gym_Text_ExplainCalmMind:
 	.string "Tate: That TM04 contains…\n"

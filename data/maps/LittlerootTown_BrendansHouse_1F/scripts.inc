@@ -342,8 +342,13 @@ PlayersHouse_1F_Text_TakeCareHoney:
 	.string "Mom: Take care, honey!$"
 
 PlayersHouse_1F_Text_GotDadsBadgeHeresSomethingFromMom:
+#if IS_FRLG
 	.string "Mom: Oh? Did Dad give you that Badge?\p"
 	.string "Then here's something from your Mom!$"
+#else
+	.string "Mom: Oh? Did Dad give you that Seal?\p"
+	.string "Then here's something from your Mom!$"
+#endif
 
 PlayersHouse_1F_Text_DontPushYourselfTooHard:
 	.string "Don't push yourself too hard, dear.\n"

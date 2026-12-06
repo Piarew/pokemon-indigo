@@ -1200,12 +1200,22 @@ gTVTodaysRivalTrainerText10::
 	.string "$"
 
 gTVTodaysRivalTrainerText01::
+#if IS_FRLG
 	.string "And how many Badges does our rival\n"
 	.string "have? The number is {STR_VAR_1}!$"
+#else
+	.string "And how many Seals does our rival\n"
+	.string "have? The number is {STR_VAR_1}!$"
+#endif
 
 gTVTodaysRivalTrainerText02::
+#if IS_FRLG
 	.string "But our rival hasn't obtained\n"
 	.string "a single Badge yet!$"
+#else
+	.string "But our rival hasn't obtained\n"
+	.string "a single Seal yet!$"
+#endif
 
 gTVTodaysRivalTrainerText03::
 	.string "Our rival hasn't obtained a single\n"

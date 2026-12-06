@@ -72,16 +72,30 @@ CeruleanCity_House1_EventScript_StopDescribingBadges::
 	end
 
 CeruleanCity_House1_Text_BadgesHaveAmazingSecrets::
+#if IS_FRLG
 	.string "Only skilled Trainers can collect\n"
 	.string "Pokémon Badges.\p"
 	.string "I see you have at least one.\p"
 	.string "Those Badges have amazing secrets,\n"
 	.string "did you know?$"
+#else
+	.string "Only skilled Trainers can collect\n"
+	.string "Pokémon Seals.\p"
+	.string "I see you have at least one.\p"
+	.string "Those Seals have amazing secrets,\n"
+	.string "did you know?$"
+#endif
 
 CeruleanCity_House1_Text_DescribeWhichBadge::
+#if IS_FRLG
 	.string "Now then…\p"
 	.string "Which of the eight Badges should\n"
 	.string "I describe?$"
+#else
+	.string "Now then…\p"
+	.string "Which of the eight Seals should\n"
+	.string "I describe?$"
+#endif
 
 CeruleanCity_House1_Text_ComeVisitAnytime::
 	.string "Come visit me anytime you wish.$"

@@ -234,6 +234,7 @@ Route22_EventScript_LeagueGateSign::
 	end
 
 Route22_Text_EarlyRivalIntro::
+#if IS_FRLG
 	.string "{RIVAL}: Hey! {PLAYER}!\p"
 	.string "You're off to the Pokémon League?\n"
 	.string "Forget about it!\p"
@@ -243,6 +244,17 @@ Route22_Text_EarlyRivalIntro::
 	.string "without them.\p"
 	.string "By the way, did your Pokémon get\n"
 	.string "any stronger?$"
+#else
+	.string "{RIVAL}: Hey! {PLAYER}!\p"
+	.string "You're off to the Pokémon League?\n"
+	.string "Forget about it!\p"
+	.string "You probably don't have any\n"
+	.string "Seals, do you?\p"
+	.string "The guard won't let you through\n"
+	.string "without them.\p"
+	.string "By the way, did your Pokémon get\n"
+	.string "any stronger?$"
+#endif
 
 Route22_Text_EarlyRivalDefeat::
 	.string "Awww!\n"
@@ -265,6 +277,7 @@ Route22_Text_RivalShouldCatchSomeMons::
 	.string "つかまえれば　いい　じゃん！$"
 
 Route22_Text_LateRivalIntro::
+#if IS_FRLG
 	.string "{RIVAL}: What? {PLAYER}!\n"
 	.string "What a surprise to see you here!\p"
 	.string "So you're going to the Pokémon\n"
@@ -274,6 +287,17 @@ Route22_Text_LateRivalIntro::
 	.string "Then I'll whip you, {PLAYER}, as a\n"
 	.string "warm-up for the Pokémon League!\p"
 	.string "Come on!$"
+#else
+	.string "{RIVAL}: What? {PLAYER}!\n"
+	.string "What a surprise to see you here!\p"
+	.string "So you're going to the Pokémon\n"
+	.string "League?\p"
+	.string "You collected all the Seals, too?\n"
+	.string "That's cool!\p"
+	.string "Then I'll whip you, {PLAYER}, as a\n"
+	.string "warm-up for the Pokémon League!\p"
+	.string "Come on!$"
+#endif
 
 Route22_Text_LateRivalDefeat::
 	.string "What!?\p"
