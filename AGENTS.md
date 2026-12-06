@@ -13,6 +13,7 @@ Private notes live in gitignored `documentation/`. This file is the committed co
 ## Story / canon
 
 - Story canon lives in Bard's lore bible (Page), not as a full copy in the repo. Summary of locked engine implications: 8 Seals granted by Wardens; factory balls (Silph/Devon) compel obedience and give no friendship growth; Apricorn balls can hesitate early and grow with trust; Seals gate HMs and the obedience of traded Pokémon; a scripted Lugia choice sets a story flag; dialogue must fit Gen 3 two-line boxes.
+- Distilled engineering reference: `docs/story/README.md`. The Pages stay canonical.
 - Seal leader rematches survive, with no rewards for now. Seal and Warden names are not locked; they may be refactored.
 
 ## Build and checks
