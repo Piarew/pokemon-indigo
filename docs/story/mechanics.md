@@ -15,15 +15,15 @@ Engineering rules for balls, Seals, the Lugia choice, and dialogue. Story contex
 
 > You begin with Devon-issue balls, so your party never disobeys but earns no friendship bonuses. Indigo's Apricorns and Kurt's craft let you build a party that sometimes hesitates and, once trust is high, fights harder (extra crits, surviving a hit). By the Settling, most of your team is Apricorn-caught. How this is built is for the Code bot to decide.
 
-`AGENTS.md` already lists two of those effects as locked engine implications: factory balls give no friendship growth; Apricorn balls can hesitate early and grow with trust. The extra crits, the survive-a-hit effect, and "most of the team is Apricorn-caught by the Settling" stay Proposed. Which item ids are factory balls, and the formulas, are unspecified.
+`AGENTS.md` already lists two of those effects as locked engine implications: factory balls give no friendship growth; Apricorn balls can hesitate early and grow with trust. The extra crits, the survive-a-hit effect, and "most of the team is Apricorn-caught by the Settling" stay Proposed. The factory vs Apricorn split is implemented in `src/ball_trust.c` and `src/battle_util.c`. Formulas for the still-Proposed effects stay out of this distill.
 
 ## Seals as licenses
 
 **Canon** (bible, "Badges as licenses"). Badges license wartime field skills (HM moves such as Surf, Fly, Strength) and command of traded Pokémon. Badge-gated obedience replaces compulsion: trust earned instead of forced.
 
-**Proposed** (draft). Before the League, the Seals are the same licenses, issued as cloth tokens by local battle masters. The League's metal badges are those Seals struck anew. Each Seal also raises the level of traded Pokémon that will obey. The per-Seal HM column in [seals.md](seals.md) is an example only. The draft leaves HM gating to code. Do not retune badges to that column until the licenses are locked.
+**Decision.** In this game, Seals are those badges: the same eight flags, `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET` (`GetSealCount` in `src/seals.c`). HM gating is the existing table in `src/field_move.c` (`HasBadgeForFieldMove` / `BADGE_UNLOCK`). It is done. The per-Seal HM column in [seals.md](seals.md) remains an example only. Do not retune `gFieldMoveInfo` to that column until the licenses are locked.
 
-Obedience level numbers, and which HM sits on which Seal, are unspecified beyond the Canon rule and that example.
+**Proposed** (draft). Before the League, the Seals are the same licenses, issued as cloth tokens by local battle masters. The League's metal badges are those Seals struck anew. Each Seal also raises the level of traded Pokémon that will obey. Story obedience level numbers stay with the draft. The example column is not the license map.
 
 ## Lugia choice
 
@@ -50,18 +50,18 @@ The full pattern, including one-line boxes and dynmultichoice labels, is in `AGE
 
 ## Mechanic → likely code touchpoints
 
-Hints only. These files implement today's Emerald rules. They do not implement the wartime ball split or the Seal rename.
+Hints only. These files are today's Emerald rules. The wartime ball split (factory vs Apricorn) is in `src/ball_trust.c` and `src/battle_util.c`. Seals are the eight `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET` flags. Player-facing strings say "Seal" on Emerald; FireRed keeps "Badge" via `IS_FRLG`.
 
 | Mechanic | Hint |
 | --- | --- |
-| Obedience check | `src/battle_util.c` `GetAttackerObedienceForAction`. `B_OBEDIENCE_MECHANICS` is `GEN_LATEST` in `include/config/battle.h`, so a mon with your OT is still checked, on met level. Another trainer's mon is checked on current level. Emerald (`!IS_FRLG`) caps: no badge flag, level 10; `FLAG_BADGE01_GET`..`FLAG_BADGE07_GET` overwrite that to 20, 30, 40, 50, 60, 70, 80; `FLAG_BADGE08_GET` skips the check. FireRed uses `GetCurrentLevelCap` instead of that ladder. These numbers are today's code, not the story. |
-| Level cap (separate from obedience) | `src/caps.c` `GetCurrentLevelCap`. Its flag list uses the same badge flags, then `FLAG_IS_CHAMPION`. That flag's comment in `include/constants/flags.h` says it seems related to linking. Do not treat the cap table, or `FLAG_IS_CHAMPION`, as the Seal license table or the first-Champion flag. |
-| Friendship | `src/pokemon.c` `AdjustFriendship` and `ShouldSkipFriendshipChange`. No ball-type branch today. |
+| Obedience check | `src/battle_util.c` `GetAttackerObedienceForAction`. `B_OBEDIENCE_MECHANICS` is `GEN_LATEST` in `include/config/battle.h`, so a mon with your OT is still checked. Emerald (`!IS_FRLG`) uses `GetSealCount` / `GetCurrentLevelCap` (`src/seals.c`, `src/caps.c`), not the old 10/20/…/80 badge ladder. Your own catch follows the ball split (`MonIsFactoryBound`): a factory ball obeys; an Apricorn ball obeys from trust and can loaf. A traded mon obeys when `GetSealCount()` is `NUM_SEALS`; otherwise `obedienceLevel` is `GetCurrentLevelCap`. FireRed still uses `GetCurrentLevelCap`, and that auto cap uses the Indigo gym count. These are today's code, not a locked story ladder. |
+| Level cap (separate from obedience) | `src/caps.c` `GetCurrentLevelCap`. `B_LEVEL_CAP_TYPE` is `LEVEL_CAP_VARIABLE` in `include/config/caps.h`. When `B_LEVEL_CAP_VARIABLE` is 0, Emerald uses `GetSealCount()` and FireRed uses `CountIndigoGyms()`. The flag-list table in that function names the same badge flags, then `FLAG_IS_CHAMPION`. That flag's comment in `include/constants/flags.h` says it seems related to linking. Do not treat the cap table, or `FLAG_IS_CHAMPION`, as the Seal license table or the first-Champion flag. |
+| Friendship | `src/pokemon.c` `AdjustFriendship`, `CalculateFriendshipBonuses`, and `ShouldSkipFriendshipChange`. On Emerald, `CalculateFriendshipBonuses` gives a factory-bound mon no friendship growth. |
 | Ball stored on a mon | `src/pokemon.c` writes the `pokeball` field. The accessor is `MON_DATA_POKEBALL` in `include/pokemon.h`. |
-| Item ids | `include/constants/items.h`: `ITEM_POKE_BALL`, `ITEM_GREAT_BALL`, `ITEM_ULTRA_BALL`, `ITEM_MASTER_BALL`; Kurt balls `ITEM_LEVEL_BALL`, `ITEM_LURE_BALL`, `ITEM_MOON_BALL`, `ITEM_FRIEND_BALL`, `ITEM_LOVE_BALL`, `ITEM_FAST_BALL`, `ITEM_HEAVY_BALL`; apricorns `ITEM_RED_APRICORN` through `ITEM_BLACK_APRICORN`. No Devon-issue ball id. Which ids count as factory vs Apricorn is unspecified. |
-| HM badge gate | `src/field_move.c` `HasBadgeForFieldMove`. `gFieldMoveInfo[].arg` is an index added to `FLAG_BADGE01_GET`. On Emerald, Cut, Flash, Rock Smash, Strength, Surf, Fly, Dive, and Waterfall use `BADGE_UNLOCK`. |
+| Item ids | `include/constants/items.h`: `ITEM_POKE_BALL`, `ITEM_GREAT_BALL`, `ITEM_ULTRA_BALL`, `ITEM_MASTER_BALL`; Kurt balls `ITEM_LEVEL_BALL`, `ITEM_LURE_BALL`, `ITEM_MOON_BALL`, `ITEM_FRIEND_BALL`, `ITEM_LOVE_BALL`, `ITEM_FAST_BALL`, `ITEM_HEAVY_BALL`; apricorns `ITEM_RED_APRICORN` through `ITEM_BLACK_APRICORN`. No Devon-issue ball id. Factory vs Apricorn is `IsFactoryBall` / `IsApricornBall` in `src/ball_trust.c`. |
+| HM badge gate | `src/field_move.c` `HasBadgeForFieldMove` is the HM license check, and it is done. `gFieldMoveInfo[].arg` is an index added to `FLAG_BADGE01_GET`. Those flags are the Seals. On Emerald, Cut, Flash, Rock Smash, Strength, Surf, Fly, Dive, and Waterfall use `BADGE_UNLOCK`. |
 | Surf terrain | `src/metatile_behavior.c` `MetatileBehavior_IsSurfableWaterOrUnderwater`, `MetatileBehavior_IsSurfableAndNotWaterfall`. Terrain checks, not the license rule. |
-| Badge flag block | `include/constants/flags.h` `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET`. `NUM_BADGES` is that span. |
+| Badge flag block | `include/constants/flags.h` `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET` are the Seals. `NUM_BADGES` is that span. `GetSealCount` counts how many are set. |
 | Retired 18-gym system | `src/indigo.c`, Emerald side (`!IS_FRLG`), is a stub. `NUM_INDIGO_GYMS` is 18 in `include/constants/flags.h`. That system is not the Seals. See [seals.md](seals.md). |
 
-**Code, not canon.** Emerald `gFieldMoveInfo` currently ties badges to Cut, Flash, Rock Smash, Strength, Surf, Fly, Dive, Waterfall, in that order (badges 1–8). The draft's example column is different, and it lists Whirlpool, which has no entry in `gFieldMoveInfo`. Leave this table alone until licenses are locked.
+**Code, not canon.** Emerald `gFieldMoveInfo` currently ties these Seal flags to Cut, Flash, Rock Smash, Strength, Surf, Fly, Dive, Waterfall, in that order (flags 1–8). `HasBadgeForFieldMove` is that license check, and it is done. The draft's example column is different, and it lists Whirlpool, which has no entry in `gFieldMoveInfo`. Do not retune `gFieldMoveInfo` to that example column until licenses are locked.

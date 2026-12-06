@@ -2,7 +2,7 @@
 #include "event_data.h"
 #include "seals.h"
 
-// Seals are not implemented yet; stub on badge flags.
+// Seals are the eight flags FLAG_BADGE01_GET through FLAG_BADGE08_GET.
 u32 GetSealCount(void)
 {
     u32 i;

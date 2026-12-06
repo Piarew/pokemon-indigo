@@ -4,7 +4,9 @@
 
 **Canon.** Badges license wartime field skills (HM moves) and command of traded Pokémon. That gate replaces compelled obedience. The bible does not name the eight, their cities, or their moves.
 
-**Proposed.** The whole table below: names, the Warden list, and the license column. Before the League the Seals are cloth tokens from local battle masters. The League's metal badges are the Seals struck anew. Each Seal also raises the level of traded Pokémon that will obey. The license column is an example only. HM gating is unspecified until someone locks it. See [mechanics.md](mechanics.md).
+**Decision.** In this game, Seals are those badges: `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET`. HM gating is the existing badge-flag checks in `src/field_move.c`. The license column remains an example and is not retuned yet. `GetSealCount` is not a stub; it counts `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET`.
+
+**Proposed.** The whole table below: names, the Warden list, and the license column. Before the League the Seals are cloth tokens from local battle masters. The League's metal badges are the Seals struck anew. Each Seal also raises the level of traded Pokémon that will obey. The license column is an example only. See [mechanics.md](mechanics.md).
 
 | # | Seal | Warden | City | License (example only) | Who the person is |
 | --- | --- | --- | --- | --- | --- |
@@ -25,6 +27,6 @@ Seal leader rematches survive, with no rewards for now. Rewards are later work. 
 
 ## What the code does today
 
-**Code.** Scripts and battle code key off badge flags `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET` in `include/constants/flags.h`. HM checks go through `src/field_move.c`. Traded-mon obedience goes through `src/battle_util.c`. Details and the "do not retune yet" note are in [mechanics.md](mechanics.md).
+**Code.** Scripts and battle code key off those Seal flags, `FLAG_BADGE01_GET` through `FLAG_BADGE08_GET` in `include/constants/flags.h`. `GetSealCount` in `src/seals.c` counts them. HM checks are `HasBadgeForFieldMove` in `src/field_move.c`, and they are done. Traded-mon obedience goes through `src/battle_util.c` (`GetSealCount` / `GetCurrentLevelCap`). The do-not-retune note is in [mechanics.md](mechanics.md).
 
 **Code.** The retired 18-gym system is `src/indigo.c` (`NUM_INDIGO_GYMS` is 18 in `include/constants/flags.h`). On the Emerald build (`!IS_FRLG`) that file is a stub: counts return 0, `HasIndigoType` and `HasIndigoFieldMove` return false, and `TryGiveIndigoFieldMoves` returns 0. It is stubbed so Emerald compiles. It is not the Seal system. Do not extend it into one.
